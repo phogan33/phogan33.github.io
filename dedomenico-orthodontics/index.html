@@ -23,22 +23,7 @@
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1316; --ink: #eef1f3; --ink-2: #b3bcc4; --muted: #7d8791; --line: #262e35;
-    --accent: #3fae95; --prior: #f08a5d; --on-accent: #0f1316; --surface: #1a2127; --accent-soft: #17382f;
-    --good-ink: #5bd35b; --good-soft: #15301a; --crit-ink: #ef7a7a;
-    --grid: #222a30;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1316; --ink: #eef1f3; --ink-2: #b3bcc4; --muted: #7d8791; --line: #262e35;
-  --accent: #3fae95; --prior: #f08a5d; --on-accent: #0f1316; --surface: #1a2127; --accent-soft: #17382f;
-  --good-ink: #5bd35b; --good-soft: #15301a; --crit-ink: #ef7a7a;
-  --grid: #222a30;
-  color-scheme: dark;
-}
+
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
