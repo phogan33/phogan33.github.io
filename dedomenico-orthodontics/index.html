@@ -1,0 +1,679 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex, nofollow">
+<title>DeDomenico Presence Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Layout: one column report, max 1080px; each section is a quiet band separated by a hairline. */
+:root {
+  --bg: #ffffff;
+  --ink: #15202b;
+  --ink-2: #4b5660;
+  --muted: #86909a;
+  --line: #e2e7eb;
+  --accent: #067a69;
+  --prior: #eb6834;
+  --on-accent: #ffffff;
+  --surface: #f3f6f7;
+  --accent-soft: #dcefea;
+  --good-ink: #006300; --good-soft: #e6f6e6;
+  --crit-ink: #a62b2b;
+  --grid: #e9edf0;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1316; --ink: #eef1f3; --ink-2: #b3bcc4; --muted: #7d8791; --line: #262e35;
+    --accent: #3fae95; --prior: #f08a5d; --on-accent: #0f1316; --surface: #1a2127; --accent-soft: #17382f;
+    --good-ink: #5bd35b; --good-soft: #15301a; --crit-ink: #ef7a7a;
+    --grid: #222a30;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1316; --ink: #eef1f3; --ink-2: #b3bcc4; --muted: #7d8791; --line: #262e35;
+  --accent: #3fae95; --prior: #f08a5d; --on-accent: #0f1316; --surface: #1a2127; --accent-soft: #17382f;
+  --good-ink: #5bd35b; --good-soft: #15301a; --crit-ink: #ef7a7a;
+  --grid: #222a30;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+.eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Header */
+.masthead { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; padding-block: 36px 24px; }
+.masthead h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.05; letter-spacing: -0.015em; margin-top: 4px; }
+.brand { font-size: 13px; color: var(--muted); text-align: right; }
+.brand strong { display: block; color: var(--ink); font-weight: 600; }
+
+/* Sections */
+.section { padding-block: 28px; border-top: 1px solid var(--line); scroll-margin-top: calc(58px + env(safe-area-inset-top, 0px)); }
+
+/* Text sections */
+.lead { font-family: var(--font-display); font-size: 21px; line-height: 1.4; color: var(--ink); max-width: 58ch; margin-bottom: 22px; text-wrap: pretty; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--surface); border-radius: 12px; padding: 22px 24px 24px; min-width: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-content: start; }
+.card .ico { grid-row: span 2; width: 44px; height: 44px; border-radius: 11px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.card .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card h3 { font-size: 17px; margin: 0; align-self: center; min-height: 0; padding-top: 10px; }
+.card p { color: var(--ink-2); font-size: 14.5px; line-height: 1.55; padding-top: 6px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 12px; padding-block: 22px; border-top: 1px solid var(--line); }
+.step .n { font-family: var(--font-display); font-size: 52px; line-height: 0.9; font-weight: 500; color: var(--accent); font-variant-numeric: lining-nums; }
+.step h3 { font-size: 18px; margin: 0 0 6px; }
+.step p { color: var(--ink-2); max-width: 74ch; line-height: 1.55; }
+.card a, .step a { color: var(--accent); font-weight: 600; text-underline-offset: 2px; }
+.card a.btn, .step a.btn { grid-column: 2; justify-self: start; display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 13.5px; text-decoration: none; }
+.card a.btn:hover, .step a.btn:hover { filter: brightness(1.08); }
+@media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .step { grid-template-columns: 52px minmax(0, 1fr); } .step .n { font-size: 40px; } .lead { font-size: 19px; } }
+
+/* Jump bar: stays at the top of the screen while the page scrolls */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: -1px; }
+.jump-row { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+.jump-row::-webkit-scrollbar { display: none; }
+.jump button { flex: none; font: 600 14px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
+.jump button:hover { color: var(--ink); border-color: var(--muted); }
+.jump button.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.jump button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 16px; margin-bottom: 14px; }
+.section-head .v { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; margin-top: 8px; }
+.section-head .k { font-size: 13px; color: var(--ink-2); }
+.tag { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--good-ink); background: var(--good-soft); }
+.delta { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.delta.up { color: var(--good-ink); } .delta.down { color: var(--crit-ink); } .delta.flat { color: var(--muted); }
+
+/* Chart */
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .axis text { font-size: 11px; fill: var(--muted); font-family: var(--font-body); }
+.chart .grid line { stroke: var(--grid); }
+.chart .base { stroke: var(--line); }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; z-index: 2; }
+.tip.show { opacity: 1; }
+.tip b { font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
+.tables { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; margin-top: 28px; }
+.tables > div { min-width: 0; }
+h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--line); }
+td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--line); }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tl { display: grid; grid-template-columns: minmax(0, 560px) minmax(200px, 1fr); gap: 20px 36px; align-items: start; }
+.tl-map { position: relative; aspect-ratio: 1; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--grid); }
+.tl-map img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.tl-map img.on { opacity: 1; }
+.tl-map .credit { position: absolute; left: 6px; bottom: 5px; font-size: 10.5px; color: #3c4043; background: rgba(255,255,255,.8); padding: 1px 5px; border-radius: 3px; z-index: 1; }
+.tl-side { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.tl-date { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.tl-count { font-size: 13px; color: var(--ink-2); }
+.tl-controls { display: flex; align-items: center; gap: 14px; }
+.tl-controls button { font: 600 14px var(--font-body); color: var(--on-accent); background: var(--accent); border: 0; border-radius: 6px; padding: 9px 18px; min-width: 84px; cursor: pointer; }
+.tl-controls button:hover { filter: brightness(1.08); }
+.tl-controls button:focus-visible, .tl-controls input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tl-controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.tl-ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.caption { font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 90ch; }
+
+/* Review benchmark: stat tiles, head-to-head line chart, totals bars, gap table */
+.rv-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.rv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 2px; }
+.rv-tile { background: var(--surface); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.rv-tile .l { font-size: 12px; color: var(--muted); }
+.rv-tile .v { font-size: 24px; font-weight: 600; color: var(--prior); line-height: 1.2; margin-top: 2px; }
+.rv-card { background: var(--surface); border-radius: 12px; padding: 16px 18px 14px; margin-top: 14px; min-width: 0; }
+.rv-card h3 { margin-bottom: 10px; }
+.rv-card .rv-table { margin-top: 0; }
+.gap-pos { color: var(--good-ink); font-weight: 600; } .gap-neg { color: var(--crit-ink); font-weight: 600; }
+@media (max-width: 720px) { .rv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rv-table { margin-top: 24px; overflow-x: auto; }
+.rv-table tr.client td { font-weight: 600; color: var(--prior); }
+.rv-take { margin-top: 22px; max-width: 78ch; line-height: 1.55; color: var(--ink); }
+@media (max-width: 720px) { .tables, .tl { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .brand { text-align: left; } }
+@media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Digital presence report · Tampa and Lutz offices</div>
+      <h1>DeDomenico Orthodontics</h1>
+    </div>
+    <div class="brand"><strong>Eyequest Digital</strong><span id="updated"></span></div>
+  </header>
+
+  <nav class="jump" aria-label="Report sections">
+    <div class="jump-row">
+      <button type="button" data-to="organic">Organic (Free)</button>
+      <button type="button" data-to="tampa">Tampa Map Listing</button>
+      <button type="button" data-to="lutz">Lutz Map Listing</button>
+      <button type="button" data-to="action-items">Action Items</button>
+      <button type="button" data-to="opportunities">Opportunities</button>
+      <button type="button" data-to="you-can-do">What We Need From You</button>
+    </div>
+  </nav>
+
+  <section class="section" id="organic">
+    <div class="section-head">
+      <div>
+        <h2>Monthly Google Organic Website Visits</h2>
+        <div id="organic-stat"></div>
+      </div>
+      <span class="tag" id="organic-tag"></span>
+    </div>
+    <div class="legend" id="organic-legend"></div>
+    <div class="chart" id="organic-chart"></div>
+    <p class="caption" id="organic-cap"></p>
+  </section>
+
+  <div id="offices"></div>
+
+  <section class="section" id="action-items">
+    <div class="section-head"><h2>Action Items</h2></div>
+  </section>
+
+  <section class="section" id="opportunities">
+    <div class="section-head"><h2>Opportunities</h2></div>
+    <p class="lead">These are things you can do if you want to get more patients online. This is not exhaustive, I'll add things as I think they might be a good idea.</p>
+    <div class="cards">
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></div><h3>Website Content Improvement</h3><p>This should be done as the best chance to improve rankings and conversion with the least amount of work. It would also be great to add a good picture of you or the practice team at the top. What matters most is non-commodity content: specifics about how you treat patients, what you see in your practice and why you do things the way you do. Generic braces-and-Invisalign copy is on every orthodontist's site, and Google and patients both skip past it; content only you could have written is what earns rankings and trust. The best way to get it is a recorded interview: you talk through the questions in the document below, and we send the recording to a writer who turns it into the pages. You can call me on a recorded line any time at <a href="tel:+18133644436">813-364-4436</a>.</p><a class="btn" href="https://docs.google.com/document/d/1ATdVamG8dI48nRdy34oIRBPp1X5uYclO/edit?usp=sharing&amp;ouid=111426487141937568133&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Open Content Interview</a></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M9.5 9v10.5"/></svg></div><h3>Website Redesign</h3><p>I did <a href="https://drive.google.com/file/d/1KM8ccP7_qWbKu_abzw8lK0Pp37cPaeQy/view" target="_blank" rel="noopener">this video</a> last year and still mostly applies. We upgraded the WordPress database so the current site is up-to-date from a technical perspective. A redesign is also much quicker and less expensive these days with AI, so it is a smaller project than it would have been a year or two ago.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg></div><h3>Video</h3><p>Producing a video of you talking and showing the practice would be helpful in so many ways. We could embed it on the website to drastically increase the experience visitors have without changing much else.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L19.5 9"/><path d="M19.5 4.5V9H15"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4.5 15"/><path d="M4.5 19.5V15H9"/></svg></div><h3>Remarketing</h3><p>This should be a standard part of every company, showing ads on other websites to everyone who visits your website. It is a way to pay broad channel pricing to a highly targeted audience who are already familiar with you.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></div><h3>Audience Advertising</h3><p>There are many ways these days to advertise to highly focused target audiences, especially on phones. Companies have so much information about users, where they go, what they search, etc, they can categorize them. You could target “mothers with children 10-15” or something similar on their phone, computer, tv in a very tight geographic range.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="you-can-do">
+    <div class="section-head"><h2>What We Need From You</h2></div>
+    <p class="lead">These are items (in order of importance) you can do to improve your online presence.</p>
+    <ol class="steps">
+      <li class="step"><div class="n" aria-hidden="true">1</div><div><h3>Reviews</h3><p>Getting consistent new reviews is the biggest return on investment to increase online presence. The system you told me to research is only available on the Cloud 9 system. I had an online meeting with them and found out your PMS was purchased by Planet DDS and is incompatible with the text review system and is no longer being updated. She said you would eventually have to switch systems. There are other systems (probably not tied to your practice management system) out there. If you can figure out a way to get me a list of patients who recently got their braces off, maybe run a report every two weeks, I can set up a system to send an email and a text. Any way to get people to this page helps: <a href="https://dedomenicoorthodontics.com/leave-a-review/" target="_blank" rel="noopener">dedomenicoorthodontics.com/leave-a-review</a>.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">2</div><div><h3>Reply to Reviews</h3><p>Replying to reviews within 24 hours is known to increase your rankings on Google Maps. It also shows potential patients researching you that you are engaged and develop good relationships.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">3</div><div><h3>Links</h3><p>Getting a few good links from other websites would be the quickest and cheapest way to improve website rankings. The best ones typically can be achieved through relationships you already have in place so I can identify the opportunity and work with you to get it. Some examples of great existing links are <a href="https://www.foresthillsyouthbaseball.com/" target="_blank" rel="noopener">Forest Hills baseball</a> and <a href="https://discovermass.com/church/st-timothy-lutz-fl/" target="_blank" rel="noopener">church bulletins</a> (in the “Supporters” tab). I made this <a href="https://eyequestdigital.com/local-seo-plan/linkbuilding-questionnaire/" target="_blank" rel="noopener">link building questionnaire</a> for customers to brainstorm potential opportunities. Joining Chambers of Commerce is another great way to get local relevant links.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">4</div><div><h3>Team Updates</h3><p>Pictures for all new team members.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">5</div><div><h3>Pictures</h3><p>Images are becoming bigger and bigger for digital marketing presence. New, unique pictures can be added to website, Google profiles, social media to increase interaction and increase conversions.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">6</div><div><h3>Smile gallery</h3><p>I still think post-braces pictures with patients is a great way to make small additions to the website and increase conversions.</p></div></li>
+      <li class="step"><div class="n" aria-hidden="true">7</div><div><h3>Visit – 360 Tour</h3><p>Let me know a good day to come to take 360 photos to create a tour for the Google profile and we can add to the website. Here is what I did for <a href="https://circleswaterfront.com/circles-360-tour/" target="_blank" rel="noopener">Circles</a>. There are also a few other things I need to do with directory claiming that would be easier there.</p></div></li>
+    </ol>
+  </section>
+</div>
+
+<script>
+/* ---------- Google organic visits by month ----------
+   ORGANIC_CSV_URL: paste the "Publish to web" CSV link for the organic_monthly sheet tab
+   between the quotes and the graph updates itself. Left empty, the graph shows the
+   numbers below, read from GA4 Traffic acquisition (google / organic) on Dec 1, 2026. */
+const ORGANIC_CSV_URL = "";
+const ORGANIC_AS_OF = "Dec 1, 2026";
+// Analytics started collecting in late February 2025, so the first full month is March 2025.
+// Earlier months are ignored (in the snapshot and in the live sheet) so a partial month never shows as a low point.
+const ORGANIC_FIRST_FULL_MONTH = "2025-03";
+const ORGANIC_SNAPSHOT = [
+  ["2025-03",239],["2025-04",232],["2025-05",204],["2025-06",200],["2025-07",237],["2025-08",243],["2025-09",209],["2025-10",212],["2025-11",180],
+  ["2025-12",169],["2026-01",318],["2026-02",190],["2026-03",205],["2026-04",281],["2026-05",195],["2026-06",243],
+  ["2026-07",218],["2026-08",256],["2026-09",180],["2026-10",215],["2026-11",158],["2026-12",3,false]
+].map(r => ({ month: r[0], sessions: r[1], complete: r[2] !== false }));
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString("en-US");
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(svgNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function pctDelta(cur, prev) {
+  if (!prev) return "";
+  const p = Math.round((cur - prev) / prev * 100);
+  const cls = p === 0 ? "flat" : p > 0 ? "up" : "down";
+  return `<span class="delta ${cls} num">${p > 0 ? "↑" : p < 0 ? "↓" : "→"} ${Math.abs(p)}%</span>`;
+}
+function tooltip(container) {
+  let t = container.querySelector(".tip");
+  if (!t) { t = document.createElement("div"); t.className = "tip"; container.appendChild(t); }
+  return {
+    show(x, y, html) { t.innerHTML = html; t.style.left = x + "px"; t.style.top = y + "px"; t.classList.add("show"); },
+    hide() { t.classList.remove("show"); }
+  };
+}
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const monthShort = m => MONTHS[+m.slice(5) - 1];
+const monthLong = m => `${monthShort(m)} ${m.slice(0, 4)}`;
+function niceMax(v) {
+  if (v <= 0) return 4;
+  const step = Math.pow(10, Math.floor(Math.log10(v / 4)));
+  const mult = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(k => k * step * 4 >= v);
+  return mult * step * 4;
+}
+function parseOrganicCSV(text) {
+  const lines = text.trim().split(/\r?\n/).map(l => l.split(",").map(c => c.trim().replace(/^"|"$/g, "")));
+  const head = lines.shift().map(h => h.toLowerCase());
+  const mi = head.indexOf("month"), si = head.indexOf("sessions"), ci = head.indexOf("complete"), ui = head.indexOf("updated_at");
+  if (mi < 0 || si < 0) throw new Error("CSV is missing the month or sessions column");
+  const rows = lines.filter(l => /^\d{4}-\d{2}$/.test(l[mi]) && l[si] !== "" && isFinite(+l[si]))
+    .map(l => ({ month: l[mi], sessions: +l[si], complete: ci < 0 ? true : String(l[ci]).toUpperCase() !== "FALSE", updated: ui < 0 ? "" : l[ui] }));
+  if (rows.length < 2) throw new Error("CSV has fewer than two months of data");
+  return rows;
+}
+
+/* ---------- line graph: last 12 complete months vs the same months a year earlier ---------- */
+const yearBefore = m => `${+m.slice(0, 4) - 1}${m.slice(4)}`;
+function splitYears(allRows, first = ORGANIC_FIRST_FULL_MONTH) {
+  const done = allRows.filter(r => r.complete && r.month >= first);
+  const byMonth = Object.fromEntries(done.map(r => [r.month, r.sessions]));
+  const cur = done.slice(-12);
+  const prior = cur.map(r => byMonth[yearBefore(r.month)] ?? null);
+  return { cur, prior };
+}
+function linePath(vals, x, y) {
+  let d = "", pen = false;
+  vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)} `; pen = true; });
+  return d;
+}
+function lineGraph(container, allRows, first, aria, suffix) {
+  container.innerHTML = "";
+  const f = v => fmt(v) + (suffix || "");
+  const { cur, prior } = splitYears(allRows, first);
+  if (cur.length < 2) return;
+  const hasPrior = prior.some(v => v != null);
+  const W = Math.max(280, container.clientWidth || 900), H = W < 520 ? 230 : 300;
+  const padL = 44, padR = 44, padT = 26, padB = 40;
+  const max = niceMax(Math.max(...cur.map(r => r.sessions), ...prior.filter(v => v != null)));
+  const span = W - padL - padR - 14, step = span / (cur.length - 1);
+  const x = i => padL + 14 + i * step;
+  const y = v => padT + (1 - v / max) * (H - padT - padB), base = y(0);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${aria || "Monthly visits from Google organic search"}, last 12 months compared with the year before` });
+  const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
+  for (let i = 0; i <= 4; i++) {
+    const v = max * i / 4;
+    el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v) }, grid);
+    el("text", { x: padL - 8, y: y(v) + 4, "text-anchor": "end" }, axis).textContent = f(v);
+  }
+  el("line", { class: "base", x1: padL, x2: W - padR, y1: base, y2: base }, svg);
+  const skip = step < 30 ? 2 : 1, last = cur.length - 1;
+  cur.forEach((r, i) => { if ((last - i) % skip === 0) el("text", { x: x(i), y: H - 16, "text-anchor": "middle" }, axis).textContent = monthShort(r.month); });
+
+  const curVals = cur.map(r => r.sessions);
+  const label = (xx, yy, txt, anchor) => { el("text", { x: xx, y: yy, "text-anchor": anchor, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "font-family": "var(--font-body)" }, svg).textContent = txt; };
+  el("path", { d: `${linePath(curVals, x, y)}L${x(last)},${base} L${x(0)},${base} Z`, fill: "var(--accent)", opacity: .1 }, svg);
+  const series = [];
+  if (hasPrior) series.push({ vals: prior, color: "var(--prior)", width: 2 });
+  series.push({ vals: curVals, color: "var(--accent)", width: 2.5 });
+  series.forEach(sr => {
+    el("path", { d: linePath(sr.vals, x, y), fill: "none", stroke: sr.color, "stroke-width": sr.width, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    sr.dots = sr.vals.map((v, i) => v == null ? null : el("circle", { cx: x(i), cy: y(v), r: 4, fill: sr.color, stroke: "var(--bg)", "stroke-width": 2 }, svg));
+  });
+  // End-of-line value labels, nudged apart if the two lines finish close together.
+  let yc = y(curVals[last]) + 4, yp = prior[last] != null ? y(prior[last]) + 4 : null;
+  if (yp != null && Math.abs(yc - yp) < 14) { const mid = (yc + yp) / 2, up = yc <= yp ? -7 : 7; yc = mid + up; yp = mid - up; }
+  label(x(last) + 10, yc, f(curVals[last]), "start");
+  if (yp != null) label(x(last) + 10, yp, f(prior[last]), "start");
+  const peak = curVals.indexOf(Math.max(...curVals));
+  if (peak !== last) label(x(peak), y(curVals[peak]) - 11, f(curVals[peak]), "middle");
+
+  const cross = el("line", { y1: padT, y2: base, stroke: "var(--muted)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hit = el("rect", { x: padL, y: padT, width: W - padL - padR, height: base - padT, fill: "transparent" }, svg);
+  const tip = tooltip(container);
+  const grow = k => series.forEach(sr => sr.dots.forEach((c, j) => c && c.setAttribute("r", j === k ? 6 : 4)));
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(last, Math.round((px - x(0)) / step)));
+    grow(i); cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+    const top = Math.min(y(curVals[i]), prior[i] != null ? y(prior[i]) : Infinity);
+    tip.show(x(i) / W * r.width, top / H * r.height,
+      `${monthLong(cur[i].month)}: <b>${f(curVals[i])}</b>` + (hasPrior ? `<br>${monthLong(yearBefore(cur[i].month))}: <b>${prior[i] != null ? f(prior[i]) : "no data"}</b>` : ""));
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); grow(-1); tip.hide(); });
+  container.appendChild(svg);
+}
+
+let organicRows = ORGANIC_SNAPSHOT;
+function organic(rows, live, note) {
+  organicRows = rows;
+  const done = rows.filter(r => r.complete && r.month >= ORGANIC_FIRST_FULL_MONTH), cur = done[done.length - 1], prev = done[done.length - 2];
+  const yr = splitYears(rows), yoy = yr.prior[yr.prior.length - 1], firstPrior = yr.prior.findIndex(v => v != null);
+  const partial = rows.find(r => !r.complete);
+  $("#organic-stat").innerHTML = cur
+    ? `<div class="v num">${fmt(cur.sessions)} ${prev ? pctDelta(cur.sessions, prev.sessions) : ""}</div><div class="k">${monthLong(cur.month)}${prev ? ` · compared with ${monthShort(prev.month)}` : ""}${yoy != null ? ` · ${pctDelta(cur.sessions, yoy)} compared with ${monthLong(yearBefore(cur.month))}` : ""}</div>`
+    : `<div class="k">No complete month of data yet.</div>`;
+  const upd = live && rows[0].updated ? new Date(rows[0].updated) : null;
+  const asOf = upd && !isNaN(upd) ? `${MONTHS[upd.getMonth()]} ${upd.getDate()}, ${upd.getFullYear()}` : ORGANIC_AS_OF;
+  $("#organic-tag").textContent = note || `Google Analytics · as of ${asOf}`;
+  $("#updated").textContent = `Data as of ${asOf}`;
+  $("#organic-legend").innerHTML = yr.cur.length < 2 ? "" :
+    `<span><i style="background:var(--accent)"></i>${monthLong(yr.cur[0].month)} – ${monthLong(cur.month)}</span>` +
+    (firstPrior >= 0 ? `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(yr.cur[firstPrior].month))} – ${monthLong(yearBefore(cur.month))})</span>` : "");
+  const gap = firstPrior > 0 ? ` The year-before line starts in ${monthLong(yearBefore(yr.cur[firstPrior].month))}, the first full month Analytics was collecting data.` : "";
+  $("#organic-cap").textContent = `Sessions where the visitor arrived from a Google search result (not ads). Source: Google Analytics.` +
+    gap + (partial ? ` ${monthShort(partial.month)} so far: ${fmt(partial.sessions)} (not on the graph until the month ends).` : "") + ` Hover or tap a point for the exact number.`;
+  lineGraph($("#organic-chart"), rows);
+}
+function organicInit() {
+  organic(ORGANIC_SNAPSHOT, false);
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => lineGraph($("#organic-chart"), organicRows), 120); }).observe($("#organic-chart"));
+  if (!ORGANIC_CSV_URL) return;
+  fetch(ORGANIC_CSV_URL, { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(text => organic(parseOrganicCSV(text), true))
+    .catch(err => { console.warn("Organic data did not load:", err); organic(ORGANIC_SNAPSHOT, false, `As of ${ORGANIC_AS_OF} · live data did not load`); });
+}
+organicInit();
+
+/* ---------- Per-office sections: Semrush tracked keywords + Local Falcon time-lapse ----------
+   One entry per office. Everything was read on Dec 1, 2026 and is a snapshot.
+   semrush.trend: Visibility %, monthly average of Semrush Position Tracking's readings (weekly until Sep 2026, daily since). Tracking began Jun 4, 2025.
+   semrush.list:  [keyword, position on Dec 1 2026 (null = not in top 100), local monthly searches].
+   falcon.frames: [scan date, map image] from Local Falcon's trend report for "orthodontist" (11 x 11 grid, 5 mile radius), cropped to the grid. */
+const OFFICES = [
+  {
+    id: "tampa", name: "Tampa",
+    semrush: {
+      asOf: "Dec 1, 2026", device: "desktop", zip: "33618",
+      trend: [["2025-06",22.6],["2025-07",22.5],["2025-08",22.9],["2025-09",20.7],["2025-10",19.7],["2025-11",17.2],
+        ["2025-12",16.9],["2026-01",16.5],["2026-02",19.4],["2026-03",15.1],["2026-04",20.2],["2026-05",20.1],["2026-06",23.4],
+        ["2026-07",12.6],["2026-08",5.4],["2026-09",5.2],["2026-10",6.1],["2026-11",8.3]],
+      list: [["braces carrollwood", 2, 0], ["invisalign carrollwood", 3, 0], ["orthodontist carrollwood", 3, 0], ["orthodontist in carrollwood", 4, 0],
+        ["orthodontist in tampa", 18, 0], ["orthodontist tampa", 21, 10], ["braces", null, 590], ["braces near me", null, 110], ["braces tampa", null, 90],
+        ["invisalign", null, 1300], ["invisalign near me", null, 1600], ["orthodontist", null, 720], ["orthodontist near me", null, 1300], ["orthodontist office", null, 10]]
+    },
+    falcon: { frames: [
+    ["2025-12-01","maps/tampa/2025-12-01.jpg"],
+    ["2025-12-29","maps/tampa/2025-12-29.jpg"],
+    ["2026-01-26","maps/tampa/2026-01-26.jpg"],
+    ["2026-02-23","maps/tampa/2026-02-23.jpg"],
+    ["2026-03-23","maps/tampa/2026-03-23.jpg"],
+    ["2026-04-20","maps/tampa/2026-04-20.jpg"],
+    ["2026-05-18","maps/tampa/2026-05-18.jpg"],
+    ["2026-06-15","maps/tampa/2026-06-15.jpg"],
+    ["2026-07-13","maps/tampa/2026-07-13.jpg"],
+    ["2026-08-10","maps/tampa/2026-08-10.jpg"],
+    ["2026-09-07","maps/tampa/2026-09-07.jpg"],
+    ["2026-10-05","maps/tampa/2026-10-05.jpg"],
+    ["2026-11-02","maps/tampa/2026-11-02.jpg"],
+    ["2026-11-30","maps/tampa/2026-11-30.jpg"]
+    ] }
+  },
+  {
+    id: "lutz", name: "Lutz",
+    semrush: {
+      asOf: "Dec 1, 2026", device: "mobile", zip: "33548",
+      trend: [["2025-06",18.2],["2025-07",18.0],["2025-08",19.1],["2025-09",15.5],["2025-10",16.6],["2025-11",18.0],
+        ["2025-12",19.0],["2026-01",18.9],["2026-02",19.0],["2026-03",21.0],["2026-04",14.8],["2026-05",17.6],["2026-06",22.0],
+        ["2026-07",22.8],["2026-08",21.6],["2026-09",21.1],["2026-10",20.2],["2026-11",16.9]],
+      list: [["braces lutz", 2, 0], ["lutz orthodontist", 2, 0], ["orthodontist in lutz", 2, 0], ["orthodontist lutz", 2, 0], ["orthodontist cheval", 3, 0],
+        ["braces cheval", 5, 0], ["invisalign lutz", 6, 0], ["orthodontist in cheval", 8, 0], ["orthodontist office", 18, 0], ["orthodontist near me", 28, 40],
+        ["braces", null, 50], ["braces land o lakes", null, 0], ["braces near me", null, 10], ["invisalign", null, 140], ["invisalign land o lakes", null, 10],
+        ["invisalign near me", null, 50], ["orthodontist", null, 70], ["orthodontist in land o lakes", null, 0], ["orthodontist land o lakes", null, 10]]
+    },
+    falcon: { frames: [
+    ["2025-12-01","maps/lutz/2025-12-01.jpg"],
+    ["2025-12-29","maps/lutz/2025-12-29.jpg"],
+    ["2026-01-26","maps/lutz/2026-01-26.jpg"],
+    ["2026-02-23","maps/lutz/2026-02-23.jpg"],
+    ["2026-03-23","maps/lutz/2026-03-23.jpg"],
+    ["2026-04-20","maps/lutz/2026-04-20.jpg"],
+    ["2026-05-18","maps/lutz/2026-05-18.jpg"],
+    ["2026-06-15","maps/lutz/2026-06-15.jpg"],
+    ["2026-07-13","maps/lutz/2026-07-13.jpg"],
+    ["2026-08-10","maps/lutz/2026-08-10.jpg"],
+    ["2026-09-07","maps/lutz/2026-09-07.jpg"],
+    ["2026-10-05","maps/lutz/2026-10-05.jpg"],
+    ["2026-11-02","maps/lutz/2026-11-02.jpg"],
+    ["2026-11-30","maps/lutz/2026-11-30.jpg"]
+    ] }
+  }
+];
+function ptsDelta(cur, prev) {
+  const d = Math.round((cur - prev) * 10) / 10, cls = d === 0 ? "flat" : d > 0 ? "up" : "down";
+  return `<span class="delta ${cls} num">${d > 0 ? "↑" : d < 0 ? "↓" : "→"} ${Math.abs(d).toFixed(1)} pts</span>`;
+}
+function keywordSection(o) {
+  const s = o.semrush, id = o.id;
+  const trend = s.trend.map(r => ({ month: r[0], sessions: r[1], complete: true }));
+  const yr = splitYears(trend, "2000-01"), cur = yr.cur[yr.cur.length - 1], prev = yr.cur[yr.cur.length - 2], yoy = yr.prior[yr.prior.length - 1];
+  const firstPrior = yr.prior.findIndex(v => v != null);
+  const top = [...s.list].filter(r => r[1] != null).sort((a, b) => a[1] - b[1] || b[2] - a[2]).slice(0, 5);
+  const vol = [...s.list].sort((a, b) => b[2] - a[2]).slice(0, 5);
+  const rows = list => list.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1] == null ? "Not in top 100" : "#" + r[1]}</td><td class="n">${fmt(r[2])}</td></tr>`).join("");
+  const table = (title, list) => `<div><h3>${title}</h3><table><thead><tr><th>Keyword</th><th class="n">Position</th><th class="n">Monthly searches</th></tr></thead><tbody>${rows(list)}</tbody></table></div>`;
+  const sec = document.createElement("section");
+  sec.className = "section";
+  sec.id = id;
+  sec.innerHTML = `
+    <div class="section-head">
+      <div>
+        <h2>${o.name} Google Visibility for Tracked Keywords</h2>
+        <div><div class="v num">${cur.sessions}% ${ptsDelta(cur.sessions, prev.sessions)}</div><div class="k">${monthLong(cur.month)} · compared with ${monthShort(prev.month)}${yoy != null ? ` · ${ptsDelta(cur.sessions, yoy)} compared with ${monthLong(yearBefore(cur.month))}` : ""}</div></div>
+      </div>
+      <span class="tag">Semrush · as of ${s.asOf}</span>
+    </div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>${monthLong(yr.cur[0].month)} – ${monthLong(cur.month)}</span>${firstPrior >= 0 ? `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(yr.cur[firstPrior].month))} – ${monthLong(yearBefore(cur.month))})</span>` : ""}</div>
+    <div class="chart" id="${id}-kw-chart"></div>
+    <p class="caption">Semrush's visibility score for the ${s.list.length} keywords tracked for the ${o.name} office (Google ${s.device}, ZIP code ${s.zip}). 100% would mean ranking first for every tracked keyword. Each point is the average of that month's readings.${firstPrior > 0 ? ` The year-before line starts in ${monthLong(yearBefore(yr.cur[firstPrior].month))}, when tracking began.` : ""} Hover or tap a point for the exact number.</p>
+    <div class="tables">${table("Top 5 by ranking", top)}${table("Top 5 by search volume", vol)}</div>
+    <p class="caption">Positions as of ${s.asOf}, for a ${s.device} Google search from ZIP code ${s.zip}. Monthly searches is Semrush's local estimate for that area; 0 means too few searches for Semrush to measure.</p>`;
+  $("#offices").appendChild(sec);
+  const chart = sec.querySelector(".chart");
+  const draw = () => lineGraph(chart, trend, "2000-01", `${o.name} Google visibility for tracked keywords`, "%");
+  draw();
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(chart);
+}
+function timelapseSection(o) {
+  const frames = o.falcon.frames, n = frames.length, id = o.id;
+  const nice = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}`;
+  const sec = document.createElement("section");
+  sec.className = "section";
+  sec.innerHTML = `
+    <div class="section-head">
+      <h2>${o.name} Google Maps Ranking Time-Lapse</h2>
+      <span class="tag">Local Falcon · as of ${nice(frames[n - 1][0])}</span>
+    </div>
+    <div class="tl">
+      <div class="tl-map"><span class="credit">Map data: Google</span></div>
+      <div class="tl-side">
+        <div><div class="tl-date"></div><div class="tl-count"></div></div>
+        <div>
+          <div class="tl-controls">
+            <button type="button" id="${id}-tl-play">Play</button>
+            <input type="range" id="${id}-tl-range" min="0" max="${n - 1}" value="${n - 1}" step="1" aria-label="${o.name} scan date">
+          </div>
+          <div class="tl-ends"><span>${nice(frames[0][0])}</span><span>${nice(frames[n - 1][0])}</span></div>
+        </div>
+        <p class="caption" style="margin-top:0">Each pin shows where DeDomenico Orthodontics ranks on Google Maps for the search "orthodontist" from that spot. Green is the top 3. A red "20+" means the office is not in the top 20 there. The grid is 11 by 11 points covering 5 miles around the ${o.name} office, scanned every four weeks. Source: Local Falcon.</p>
+      </div>
+    </div>`;
+  $("#offices").appendChild(sec);
+  const map = sec.querySelector(".tl-map"), range = sec.querySelector("input"), btn = sec.querySelector("button");
+  const imgs = frames.map(([d, src]) => { const im = document.createElement("img"); im.src = src; im.alt = `${o.name} Google Maps ranking grid for "orthodontist" on ${nice(d)}`; map.appendChild(im); return im; });
+  let i = n - 1, timer = null;
+  const show = k => { i = k; imgs.forEach((im, j) => im.classList.toggle("on", j === k)); range.value = k; sec.querySelector(".tl-date").textContent = nice(frames[k][0]); sec.querySelector(".tl-count").textContent = `Scan ${k + 1} of ${n}`; };
+  const stop = () => { clearInterval(timer); timer = null; btn.textContent = "Play"; };
+  const play = () => { if (i >= n - 1) show(0); btn.textContent = "Pause"; timer = setInterval(() => { if (i >= n - 1) stop(); else show(i + 1); }, 1800); };
+  btn.addEventListener("click", () => timer ? stop() : play());
+  range.addEventListener("input", () => { stop(); show(+range.value); });
+  show(n - 1);
+}
+/* ---------- Google review benchmark: new Google Maps reviews per month, DeDomenico vs. competitors named by the user ----------
+   Read from each listing's Google Maps reviews, sorted Newest, on Dec 5, 2026. Google shows only relative dates ("3 months ago"),
+   so each review is placed in the calendar month that far back; counts can be off by a month either way.
+   months: one count per month from `from` to `to`. Reviews Google dates "a year ago" (12–23 months old) fall outside the window. */
+const REVIEWS = {
+  tampa: {
+    asOf: "Dec 5, 2026", from: "2026-01", to: "2026-12", partial: "2026-12",
+    companies: [
+      { name: "Orthodontic Specialists of Florida", address: "13129 N Dale Mabry Hwy", rating: 4.9, total: 173, months: [1, 9, 7, 5, 4, 6, 1, 3, 3, 1, 2, 0] },
+      { name: "Blue Wave Orthodontics", address: "1773 W Fletcher Ave", rating: 4.9, total: 287, months: [1, 2, 6, 3, 8, 4, 1, 3, 4, 2, 5, 0] },
+      { name: "Brooks Orthodontics", address: "1308 W Fletcher Ave", rating: 5.0, total: 121, months: [1, 3, 4, 3, 3, 2, 2, 1, 0, 0, 6, 0] },
+      { name: "Mann Orthodontics", address: "5103 N Armenia Ave", rating: 4.8, total: 612, months: [3, 2, 0, 3, 9, 2, 0, 2, 0, 12, 5, 0] },
+      { name: "Gregory Dyer Orthodontics", address: "3414 Handy Rd", rating: 5.0, total: 488, months: [1, 7, 4, 3, 4, 0, 3, 2, 7, 5, 5, 1] },
+      { name: "DeDomenico Orthodontics", address: "11012 N Dale Mabry Hwy", rating: 4.9, total: 71, months: [1, 4, 0, 4, 0, 1, 3, 2, 0, 0, 0, 0], client: true }
+    ],
+    takeaway: "Gregory Dyer Orthodontics and Orthodontic Specialists of Florida lead with 42 new Google reviews each since January, about 3.8 a month, with Blue Wave (39) and Mann (38) close behind. The DeDomenico Tampa office added 15 in the same period, about 1.4 a month, and its newest review is from August, while all four competitors picked up new reviews in November. Ratings are not the gap, since all five practices sit between 4.8 and 5.0; volume and recency are: the Tampa office has 71 reviews in total and the competitors have 173 to 612. Recency matters more every year: Google keeps giving newer reviews more weight in Maps rankings and in what searchers see first, so a steady flow of new reviews each month now counts for more than the all-time total. This is why reviews are item 1 under What We Need From You."
+  },
+  lutz: {
+    asOf: "Dec 5, 2026", from: "2026-01", to: "2026-12", partial: "2026-12",
+    companies: [
+      { name: "Origami Orthodontics", address: "17780 Aprile Dr, Land O' Lakes", rating: 5.0, total: 476, months: [5, 30, 16, 7, 8, 7, 5, 17, 37, 9, 62, 8] },
+      { name: "Metz Orthodontics", address: "20743 Sterlington Dr, Land O' Lakes", rating: 4.9, total: 125, months: [1, 5, 2, 1, 2, 0, 0, 7, 0, 3, 4, 0] },
+      { name: "Thomas Orthodontics", address: "21521 Village Lakes Shopping Center Dr, Land O' Lakes", rating: 4.8, total: 197, months: [0, 3, 4, 3, 0, 5, 2, 3, 0, 0, 3, 0] },
+      { name: "Lightning Orthodontics", address: "24795 FL-54, Lutz", rating: 5.0, total: 332, months: [12, 20, 9, 11, 5, 4, 10, 19, 9, 6, 12, 12] },
+      { name: "All Children's Orthodontics, Tampa", address: "16688 N Dale Mabry Hwy, Tampa", rating: 5.0, total: 70, months: [0, 0, 0, 0, 0, 1, 0, 2, 0, 1, 1, 0] },
+      { name: "DeDomenico Orthodontics", address: "18924 N Dale Mabry Hwy, Lutz", rating: 5.0, total: 35, months: [1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0], client: true }
+    ],
+    takeaway: "Origami Orthodontics is in a different league: 211 new Google reviews since January, about 19 a month, including 62 in November alone. Lightning Orthodontics is next at 129, about 12 a month with new reviews every single month, then Metz (25) and Thomas (23). The DeDomenico Lutz office added 7 in 2026, fewer than one a month, with nothing since October. All five practices are rated 4.8 to 5.0, so the difference is entirely volume: the Lutz office has 35 reviews in total against 125 to 476 for the others. Recency matters more every year: Google keeps giving newer reviews more weight in Maps rankings and in what searchers see first, so a steady flow of new reviews each month now counts for more than the all-time total. This is why reviews are item 1 under What We Need From You."
+  }
+};
+const RV_COLORS = ["#1fcf9d", "#e0369a", "#7c3aed", "#2bb5c7"];  // the four competitors; DeDomenico is the page's orange
+function multiLine(container, series, keys, partialIdx, aria) {
+  container.innerHTML = "";
+  const W = Math.max(320, container.clientWidth || 900), H = W < 600 ? 240 : 300;
+  const padL = 34, padR = 16, padT = 16, padB = 28;
+  const max = niceMax(Math.max(...series.flatMap(s => s.months)));
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria });
+  const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
+  const n = keys.length, step = (W - padL - padR) / (n - 1);
+  const x = i => padL + i * step, y = v => padT + (1 - v / max) * (H - padT - padB), base = y(0);
+  for (let i = 1; i <= 4; i++) { const v = max * i / 4; el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v) }, grid); el("text", { x: padL - 7, y: y(v) + 4, "text-anchor": "end" }, axis).textContent = fmt(v); }
+  el("text", { x: padL - 7, y: base + 4, "text-anchor": "end" }, axis).textContent = "0";
+  el("line", { class: "base", x1: padL, x2: W - padR, y1: base, y2: base }, svg);
+  keys.forEach((k, i) => el("text", { x: x(i), y: H - 9, "text-anchor": "middle" }, axis).textContent = monthShort(k));
+  if (partialIdx >= 0) el("rect", { x: x(partialIdx) - step / 2, y: padT, width: step / 2 + padR - 4, height: base - padT, fill: "var(--ink)", opacity: .04 }, svg);
+  const smooth = vals => { let d = ""; vals.forEach((v, i) => { const px = x(i), py = y(v); if (i === 0) { d += `M${px},${py}`; return; } const cx = (x(i - 1) + px) / 2; d += ` C${cx},${y(vals[i - 1])} ${cx},${py} ${px},${py}`; }); return d; };
+  series.forEach(s => {
+    el("path", { d: smooth(s.months), fill: "none", stroke: s.color, "stroke-width": s.client ? 3.5 : 2, "stroke-linejoin": "round", "stroke-linecap": "round", opacity: s.client ? 1 : .9 }, svg);
+    s.dots = s.months.map((v, i) => el("circle", { cx: x(i), cy: y(v), r: s.client ? 4.5 : 3, fill: s.color, stroke: "var(--surface)", "stroke-width": 1.5 }, svg));
+  });
+  const cross = el("line", { y1: padT, y2: base, stroke: "var(--muted)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hit = el("rect", { x: padL - step / 2, y: padT, width: W - padL - padR + step, height: base - padT, fill: "transparent" }, svg);
+  const tip = tooltip(container);
+  const rest = () => series.forEach(s => s.dots.forEach(c => c.setAttribute("r", s.client ? 4.5 : 3)));
+  const move = ev => {
+    const rb = svg.getBoundingClientRect(), px = (ev.clientX - rb.left) / rb.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - padL) / step)));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+    rest(); series.forEach(s => s.dots[i].setAttribute("r", s.client ? 6 : 5));
+    const top = Math.min(...series.map(s => y(s.months[i])));
+    tip.show(x(i) / W * rb.width, top / H * rb.height, `<b>${monthLong(keys[i])}${i === partialIdx ? " (so far)" : ""}</b>` + series.map(s => `<br><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:6px"></i>${s.name}: <b>${s.months[i]}</b>`).join(""));
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); rest(); tip.hide(); });
+  container.appendChild(svg);
+}
+function hBars(container, cos, aria) {
+  container.innerHTML = "";
+  const W = Math.max(320, container.clientWidth || 900), rowH = 30, padL = W < 600 ? 120 : 230, padR = 44, padT = 6, padB = 24;
+  const H = padT + rowH * cos.length + padB;
+  const max = niceMax(Math.max(...cos.map(c => c.sum)));
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria });
+  const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
+  const x = v => padL + v / max * (W - padL - padR);
+  for (let i = 0; i <= 4; i++) { const v = max * i / 4; el("line", { x1: x(v), x2: x(v), y1: padT, y2: H - padB }, grid); el("text", { x: x(v), y: H - 8, "text-anchor": "middle" }, axis).textContent = fmt(v); }
+  const short = s => W < 600 && s.length > 18 ? s.slice(0, 17) + "…" : s;
+  cos.forEach((c, i) => {
+    const yy = padT + rowH * i + 5, mid = yy + (rowH - 10) / 2 + 4;
+    const bar = el("rect", { x: padL, y: yy, width: Math.max(0, x(c.sum) - padL), height: rowH - 10, rx: 3, fill: c.color }, svg);
+    el("title", {}, bar).textContent = `${c.name}: ${c.sum}`;
+    el("text", { x: x(c.sum) + 6, y: mid, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "font-family": "var(--font-body)" }, svg).textContent = c.sum;
+    el("text", { x: padL - 10, y: mid, "text-anchor": "end", "font-size": 12, fill: c.client ? "var(--prior)" : "var(--ink-2)", "font-weight": c.client ? 600 : 400, "font-family": "var(--font-body)" }, svg).textContent = short(c.name);
+  });
+  container.appendChild(svg);
+}
+function reviewSection(o, r) {
+  const keys = []; { let [y, m] = r.from.split("-").map(Number); const [ty, tm] = r.to.split("-").map(Number); while (y < ty || (y === ty && m <= tm)) { keys.push(`${y}-${String(m).padStart(2, "0")}`); if (++m > 12) { m = 1; y++; } } }
+  const partialIdx = keys.indexOf(r.partial), full = partialIdx >= 0 ? keys.length - 1 : keys.length;
+  const lastN = (c, k) => c.months.slice(Math.max(0, full - k), full).reduce((a, b) => a + b, 0);
+  const all = r.companies.map(c => ({ ...c, sum: c.months.reduce((a, b) => a + b, 0) }));
+  const client = all.find(c => c.client);
+  const rivals = all.filter(c => !c.client).sort((a, b) => b.sum - a.sum).slice(0, r.top || 4);  // the top review getters among the competitors listed
+  rivals.forEach((c, i) => c.color = RV_COLORS[i % RV_COLORS.length]); client.color = "var(--prior)";
+  const cos = [client, ...rivals].sort((a, b) => b.sum - a.sum);
+  const rank = cos.indexOf(client) + 1, nth = ["1st", "2nd", "3rd", "4th", "5th", "6th"][rank - 1];
+  const share = Math.round(client.sum / cos.reduce((a, c) => a + c.sum, 0) * 100);
+  const target = rank <= 2 ? cos[0] : cos[1], targetLabel = rank <= 2 ? "#1" : "#2";
+  const extra = target === client ? 0 : Math.max(0, Math.ceil((target.sum - client.sum) / full));
+  const span = `${monthLong(r.from)} – ${monthLong(r.to)}`;
+  const gap = c => { if (c.client) return "—"; const g = client.sum - c.sum; return g > 0 ? `<span class="gap-pos">+${g}</span>` : g < 0 ? `<span class="gap-neg">${g}</span>` : "0"; };
+  const sec = document.createElement("section");
+  sec.className = "section";
+  sec.id = `${o.id}-reviews`;
+  sec.innerHTML = `
+    <div class="section-head">
+      <div>
+        <h2>${o.name} Google Reviews: DeDomenico vs. the Top ${rivals.length} Review Getters</h2>
+        <div class="rv-sub">New Google Maps reviews, ${span} · the ${o.name} office and the ${rivals.length} competitors with the most new reviews</div>
+      </div>
+      <span class="tag">Google Maps · as of ${r.asOf}</span>
+    </div>
+    <div class="rv-tiles">
+      <div class="rv-tile"><div class="l">DeDomenico ${o.name}, ${span}</div><div class="v num">${client.sum}</div></div>
+      <div class="rv-tile"><div class="l">Rank among these ${cos.length}</div><div class="v">${nth}</div></div>
+      <div class="rv-tile"><div class="l">Share of all new reviews</div><div class="v num">${share}%</div></div>
+      <div class="rv-tile"><div class="l">Extra per month to pass ${targetLabel}</div><div class="v num">+${extra}</div></div>
+    </div>
+    <div class="rv-card">
+      <h3>Monthly reviews, head to head</h3>
+      <div class="chart" id="${o.id}-rv-line"></div>
+      <div class="legend" style="margin-top:10px">${cos.map(c => `<span${c.client ? ' style="font-weight:600;color:var(--ink)"' : ""}><i style="background:${c.color}"></i>${c.name}</span>`).join("")}</div>
+    </div>
+    <div class="rv-card">
+      <h3>Review totals, ${span}</h3>
+      <div class="chart" id="${o.id}-rv-bars"></div>
+    </div>
+    <div class="rv-card">
+      <h3>Gap analysis</h3>
+      <div class="rv-table"><table><thead><tr><th>Practice</th><th class="n">Rating</th><th class="n">All-time</th><th class="n">${span}</th><th class="n">Avg / mo</th><th class="n">Last 6 mo</th><th class="n">Last 3 mo</th><th class="n">DeDomenico gap</th></tr></thead><tbody>${cos.map(c => `<tr${c.client ? ' class="client"' : ""}><td>${c.name}</td><td class="n">${c.rating.toFixed(1)}</td><td class="n">${fmt(c.total)}</td><td class="n">${c.sum}</td><td class="n">${(c.sum / full).toFixed(1)}</td><td class="n">${lastN(c, 6)}</td><td class="n">${lastN(c, 3)}</td><td class="n">${gap(c)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="caption">Gap = DeDomenico's ${span} count minus the competitor's. Green means DeDomenico is ahead. Avg / mo, last 6 and last 3 months count full months only (${monthShort(keys[full - 1])} and earlier).</p>
+    </div>
+    <p class="caption">Counted from each practice's Google Maps listing, by the month the review was posted. ${monthShort(r.partial)} is shaded because the month is still in progress. Google only shows how long ago a review was written ("3 months ago"), so a review can land a month to either side of its true month. Source: Google Maps, read ${r.asOf}. Hover or tap a month on the line chart for every practice's number.</p>
+    <p class="rv-take">${r.takeaway}</p>`;
+  $("#offices").appendChild(sec);
+  const lineBox = sec.querySelector(`#${o.id}-rv-line`), barBox = sec.querySelector(`#${o.id}-rv-bars`);
+  const draw = () => { multiLine(lineBox, cos, keys, partialIdx, `New Google reviews per month, ${span}: ${cos.map(c => c.name).join(", ")}`); hBars(barBox, cos, `Review totals, ${span}`); };
+  draw();
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(lineBox);
+}
+OFFICES.forEach(o => { keywordSection(o); timelapseSection(o); if (REVIEWS[o.id]) reviewSection(o, REVIEWS[o.id]); });
+
+/* ---------- Jump bar ---------- */
+(function jumpBar() {
+  const btns = [...document.querySelectorAll(".jump button")];
+  const targets = btns.map(b => document.getElementById(b.dataset.to));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let picked = -1;   // last button clicked; used when the page bottom shows several short sections at once
+  btns.forEach((b, i) => b.addEventListener("click", () => { if (!targets[i]) return; picked = i; targets[i].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); mark(); }));
+  // Highlight the button for the section currently at the top of the screen.
+  function mark() {
+    const line = document.querySelector(".jump").getBoundingClientRect().bottom + 24;
+    let cur = -1;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) cur = i; });
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) cur = picked > cur ? picked : Math.max(cur, 0); else if (picked >= 0 && picked !== cur && Math.abs(targets[picked].getBoundingClientRect().top - line) > innerHeight) picked = -1;
+    btns.forEach((b, i) => { const on = i === cur; if (on !== b.classList.contains("on")) { b.classList.toggle("on", on); if (on) b.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
+  }
+  addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
+})();
+</script>
+
+</body></html>
