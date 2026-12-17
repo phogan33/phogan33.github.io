@@ -64,6 +64,10 @@ p { margin: 0; }
 .card a.btn, .step a.btn { grid-column: 2; justify-self: start; display: inline-block; margin-top: 12px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 13.5px; text-decoration: none; }
 .card a.btn:hover, .step a.btn:hover { filter: brightness(1.08); }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+.steps.plain .step { grid-template-columns: minmax(0, 1fr); }
+.steps.plain .step h3 { margin-bottom: 4px; }
+.steps.plain .step p + p { margin-top: 6px; }
+.shot { display: block; width: 100%; max-width: 415px; height: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
 @media (max-width: 480px) { .step { grid-template-columns: 52px minmax(0, 1fr); } .step .n { font-size: 40px; } .lead { font-size: 19px; } }
 
 /* Jump bar: stays at the top of the screen while the page scrolls */
@@ -173,6 +177,11 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
   <section class="section" id="action-items">
     <div class="section-head"><h2>Action Items</h2></div>
     <p class="lead"><a href="https://docs.google.com/document/d/1vT9Y-g_LPAURgOctr3mCulTQDDBUMuEq7LmOhoQERFM/edit?usp=sharing" target="_blank" rel="noopener">AI assessment reply</a></p>
+    <ul class="steps plain">
+      <li class="step"><div><h3>Are you board certified?</h3></div></li>
+      <li class="step"><div><h3>Update Ralph’s ABO listing</h3><img class="shot" src="action-items/abo-listing.png" width="415" height="399" alt="Dr. Ralph J. DeDomenico's American Board of Orthodontics listing: 18107 Crawley Rd, Odessa, FL 33556, Board Certified – Retired"></div></li>
+      <li class="step"><div><h3>Update Healthgrades</h3><p><a href="https://www.healthgrades.com/dentist/dr-matthew-dedomenico-33dj8" target="_blank" rel="noopener">healthgrades.com/dentist/dr-matthew-dedomenico-33dj8</a></p><p>Especially locations</p></div></li>
+    </ul>
   </section>
 
   <section class="section" id="opportunities">
