@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="robots" content="noindex, nofollow">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex, nofollow, noimageindex"></head><body>
 <title>DeDomenico Presence Report</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,6 +172,7 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
 
   <section class="section" id="action-items">
     <div class="section-head"><h2>Action Items</h2></div>
+    <p class="lead"><a href="https://docs.google.com/document/d/1vT9Y-g_LPAURgOctr3mCulTQDDBUMuEq7LmOhoQERFM/edit?usp=sharing" target="_blank" rel="noopener">AI assessment reply</a></p>
   </section>
 
   <section class="section" id="opportunities">
@@ -647,7 +647,18 @@ OFFICES.forEach(o => { keywordSection(o); timelapseSection(o); if (REVIEWS[o.id]
   const targets = btns.map(b => document.getElementById(b.dataset.to));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let picked = -1;   // last button clicked; used when the page bottom shows several short sections at once
-  btns.forEach((b, i) => b.addEventListener("click", () => { if (!targets[i]) return; picked = i; targets[i].scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); mark(); }));
+  const bar = document.querySelector(".jump");
+  // Where a section's top should land: just under the pinned bar.
+  const landAt = () => (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 4;
+  let want = -1;   // section a click is still heading to; cleared if the reader scrolls by hand
+  for (const ev of ["wheel", "touchstart", "keydown"]) addEventListener(ev, () => { want = -1; }, { passive: true });
+  const go = (i, behavior) => scrollTo({ top: Math.max(0, targets[i].getBoundingClientRect().top + scrollY - landAt()), behavior });
+  btns.forEach((b, i) => b.addEventListener("click", () => {
+    if (!targets[i]) return; picked = i; want = i; go(i, calm ? "auto" : "smooth"); mark();
+    // If the smooth scroll was cut short or the layout moved, finish the jump once scrolling stops.
+    let t; const settle = () => { clearTimeout(t); t = setTimeout(() => { removeEventListener("scroll", settle); if (want === i && Math.abs(targets[i].getBoundingClientRect().top - landAt()) > 3) go(i, "auto"); }, 150); };
+    addEventListener("scroll", settle, { passive: true }); settle();
+  }));
   // Highlight the button for the section currently at the top of the screen.
   function mark() {
     const line = document.querySelector(".jump").getBoundingClientRect().bottom + 24;
@@ -655,7 +666,12 @@ OFFICES.forEach(o => { keywordSection(o); timelapseSection(o); if (REVIEWS[o.id]
     targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) cur = i; });
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom) cur = picked > cur ? picked : Math.max(cur, 0); else if (picked >= 0 && picked !== cur && Math.abs(targets[picked].getBoundingClientRect().top - line) > innerHeight) picked = -1;
-    btns.forEach((b, i) => { const on = i === cur; if (on !== b.classList.contains("on")) { b.classList.toggle("on", on); if (on) b.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
+    btns.forEach((b, i) => { const on = i === cur; if (on !== b.classList.contains("on")) { b.classList.toggle("on", on); if (on) showBtn(b); } });
+  }
+  // Slide the button row sideways only; never scroll the page itself (that would stop a jump midway).
+  function showBtn(b) {
+    const row = b.parentElement, l = b.offsetLeft - row.offsetLeft, r = l + b.offsetWidth;
+    if (l < row.scrollLeft) row.scrollLeft = l - 8; else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 8;
   }
   addEventListener("scroll", mark, { passive: true }); addEventListener("resize", mark); mark();
 })();
