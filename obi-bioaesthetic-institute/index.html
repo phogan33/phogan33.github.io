@@ -133,7 +133,7 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
       <h2>Monthly Google Organic Website Visits</h2>
       <span class="tag" id="organic-tag"></span>
     </div>
-    <p class="lead">Organic visits to OBI's website, the ones that come from Google's unpaid search results, are declining: 2,448 in the first nine months of 2026, down 44% from 4,404 in the same months of 2025. Two changes on Google's results page are driving the decline. AI Overviews now answer many searches right on the results page, and more ads surround the regular listings, so fewer searches end in a click to any website.</p>
+    <p class="lead">Organic visits to OBI's website, the ones that come from Google's unpaid search results, are declining: they averaged 311 a month in January through March 2026 and 231 a month in July through September. Two changes on Google's results page are driving the decline. AI Overviews now answer many searches right on the results page, and more ads surround the regular listings, so fewer searches end in a click to any website.</p>
     <div class="legend" id="organic-legend"></div>
     <div class="chart" id="organic-chart"></div>
     <p class="caption" id="organic-cap"></p>
@@ -243,20 +243,20 @@ const nice = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)
 function niceMax(v) { if (v <= 0) return 4; const step = Math.pow(10, Math.floor(Math.log10(v / 4))); const mult = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(k => k * step * 4 >= v); return mult * step * 4; }
 
 /* ---------- Google organic visits by month ----------
-   Read from GA4 Traffic acquisition (google / organic), property 354173107, on Dec 17, 2026. The "GBP / Organic" row (links on the
-   Google Business Profile) is not included. null = left off the graph: Analytics recorded almost no visits from any source between
-   about Oct 5 and Nov 20, 2026 (it logged 20 google / organic sessions in Oct and 50 in Nov), so those two months are not real counts.
-   The last entry is the month in progress, read through day ORGANIC_PARTIAL_THROUGH, and is not drawn.
-   The paragraph above the graph quotes Jan-Sep totals from these numbers: 2,448 in 2026 and 4,404 in 2025. */
+   2026 only (per Eyequest, Dec 24, 2026). Read from GA4 Traffic acquisition (google / organic), property 354173107, on Dec 17, 2026.
+   The "GBP / Organic" row (links on the Google Business Profile) is not included. null = left off the graph: Analytics recorded almost
+   no visits from any source between about Oct 5 and Nov 20, 2026 (it logged 20 google / organic sessions in Oct and 50 in Nov), so those
+   two months are not real counts. The last entry is the month in progress, read through day ORGANIC_PARTIAL_THROUGH, and is not drawn.
+   The paragraph above the graph quotes monthly averages from these numbers: 311 for Jan-Mar and 231 for Jul-Sep. */
 const ORGANIC_AS_OF = "Dec 17, 2026", ORGANIC_PARTIAL_THROUGH = 16;
-const ORGANIC_GAP_NOTE = "*Oct and Nov 2026 are left off: Google Analytics recorded almost no visits from any source between about Oct 5 and Nov 20, 2026.";
+const ORGANIC_GAP_NOTE = "*Oct and Nov are left off: Google Analytics recorded almost no visits from any source between about Oct 5 and Nov 20, 2026.";
 const ORGANIC_SNAPSHOT = [
-  ["2024-12",663],["2025-01",842],["2025-02",549],["2025-03",501],["2025-04",486],["2025-05",454],["2025-06",407],["2025-07",436],["2025-08",365],["2025-09",364],["2025-10",369],["2025-11",315],
-  ["2025-12",241],["2026-01",296],["2026-02",328],["2026-03",310],["2026-04",266],["2026-05",313],["2026-06",241],["2026-07",289],["2026-08",177],["2026-09",228],["2026-10",null],["2026-11",null],
+  ["2026-01",296],["2026-02",328],["2026-03",310],["2026-04",266],["2026-05",313],["2026-06",241],["2026-07",289],["2026-08",177],["2026-09",228],["2026-10",null],["2026-11",null],
   ["2026-12",81,false]
 ].map(r => ({ month: r[0], sessions: r[1], complete: r[2] !== false }));
 
-/* Line graph: the last 12 complete months against the same months a year earlier. A null month breaks the line and is starred on the axis. */
+/* Line graph: the complete months in the data (12 at most). If the data also holds the same months a year earlier they are drawn as a second line;
+   the page gives 2026 only, so there is one line. A null month breaks the line and is starred on the axis. */
 const yearBefore = m => `${+m.slice(0, 4) - 1}${m.slice(4)}`;
 function splitYears(allRows) {
   const done = allRows.filter(r => r.complete), byMonth = Object.fromEntries(done.map(r => [r.month, r.sessions]));
@@ -279,7 +279,7 @@ function lineGraph(container, allRows) {
   const max = niceMax(Math.max(...have.map(i => curVals[i]), ...prior.filter(v => v != null)));
   const step = (W - padL - padR - 14) / last;
   const x = i => padL + 14 + i * step, y = v => padT + (1 - v / max) * (H - padT - padB), base = y(0);
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly visits from Google organic search, last 12 months compared with the year before" });
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly visits from Google organic search" + (hasPrior ? ", last 12 months compared with the year before" : `, ${monthLong(cur[0].month)} to ${monthLong(cur[end].month)}`) });
   const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
   for (let i = 0; i <= 4; i++) {
     const v = max * i / 4;
@@ -330,11 +330,11 @@ function lineGraph(container, allRows) {
   container.appendChild(svg);
 }
 (function organic(rows) {
-  const { cur } = splitYears(rows), shown = cur.filter(r => r.sessions != null), partial = rows.find(r => !r.complete);
+  const { cur, prior } = splitYears(rows), shown = cur.filter(r => r.sessions != null), partial = rows.find(r => !r.complete);
   $("#organic-tag").textContent = `Google Analytics · as of ${ORGANIC_AS_OF}`;
   $("#organic-legend").innerHTML =
     `<span><i style="background:var(--accent)"></i>${monthLong(shown[0].month)} – ${monthLong(shown[shown.length - 1].month)}</span>` +
-    `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(cur[0].month))} – ${monthLong(yearBefore(cur[cur.length - 1].month))})</span>`;
+    (prior.some(v => v != null) ? `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(cur[0].month))} – ${monthLong(yearBefore(cur[cur.length - 1].month))})</span>` : "");
   $("#organic-cap").textContent = `Sessions where the visitor arrived from a Google search result (not ads). Source: Google Analytics.` +
     (shown.length < cur.length ? ` ${ORGANIC_GAP_NOTE}` : "") +
     (partial ? ` ${monthShort(partial.month)} 1–${ORGANIC_PARTIAL_THROUGH}: ${fmt(partial.sessions)} (not on the graph until the month ends).` : "") + ` Hover or tap a point for the exact number.`;
