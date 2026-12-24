@@ -41,9 +41,9 @@ p { margin: 0; }
 @media (max-width: 480px) { .step { grid-template-columns: 52px minmax(0, 1fr); } .step .n { font-size: 40px; } .lead { font-size: 19px; } }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: -1px; }
-.jump-row { display: flex; gap: 6px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+.jump-row { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
 .jump-row::-webkit-scrollbar { display: none; }
-.jump button { flex: none; font: 600 14px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; white-space: nowrap; }
+.jump button { flex: none; font: 600 14px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
 .jump button:hover { color: var(--ink); border-color: var(--muted); }
 .jump button.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .jump button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -88,6 +88,9 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
 .key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .rivals { margin-top: 18px; }
 .rivals td:first-child { width: 70%; }
+h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.kw + .kw { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.kw-title { font-size: 18px; margin: 0 0 14px; }
 
 /* Ranking factors: numbered list with a status pill on each row */
 .fx { list-style: none; margin: 0; padding: 0; }
@@ -131,24 +134,23 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
 
   <nav class="jump" aria-label="Plan sections">
     <div class="jump-row">
-      <button type="button" data-to="organic">Organic</button>
+      <button type="button" data-to="organic">Current State</button>
       <button type="button" data-to="summary">Summary</button>
-      <button type="button" data-to="maps-medspa">Maps: Medical Spa</button>
-      <button type="button" data-to="maps-botox">Maps: Botox</button>
-      <button type="button" data-to="maps-hrt">Maps: HRT</button>
+      <button type="button" data-to="maps">Google Maps</button>
       <button type="button" data-to="factors">Ranking Factors</button>
       <button type="button" data-to="reviews">Reviews</button>
-      <button type="button" data-to="plan">Plan</button>
+      <button type="button" data-to="plan">Improvement Plan</button>
       <button type="button" data-to="need">What We Need From You</button>
     </div>
   </nav>
 
   <section class="section" id="organic">
     <div class="section-head">
-      <h2>Monthly Google Organic Website Visits</h2>
+      <h2>Current State</h2>
       <span class="tag" id="organic-tag"></span>
     </div>
     <p class="lead">Organic visits to OBI's website, the ones that come from Google's unpaid search results, are declining: they averaged 311 a month in January through March 2026 and 231 a month in July through September. Two changes on Google's results page are driving the decline. AI Overviews now answer many searches right on the results page, and more ads surround the regular listings, so fewer searches end in a click to any website.</p>
+    <h3>Monthly Google organic website visits, 2026</h3>
     <div class="legend" id="organic-legend"></div>
     <div class="chart" id="organic-chart"></div>
     <p class="caption" id="organic-cap"></p>
@@ -169,7 +171,9 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
     <p class="caption">Map figures are from the Local Falcon scan of Dec 21, 2026: 72 points across 8 miles around the office. Review counts are new Google reviews posted Jan 1 – Dec 20, 2026.</p>
   </section>
 
-  <div id="maps"></div>
+  <section class="section" id="maps">
+    <div class="section-head"><h2>Google Maps</h2><span class="tag" id="maps-tag"></span></div>
+  </section>
 
   <section class="section" id="factors">
     <div class="section-head">
@@ -410,7 +414,7 @@ const RIVALS = {
   botox: [["Concierge Cosmetics & Aesthetics", 18], ["Coastal Dermatology & Medspa", 14], ["Modern Aesthetic Centers - Gate Parkway", 13], ["Aluna Medical", 12], ["Omni Medspa - Jacksonville", 10], ["Elase Medical Spa - Atlantic Beach", 10], ["Rejuvenation Specialists", 10], ["OBI BioAesthetic Institute", 7]],
   hrt: [["Anderson Longevity Clinic", 27], ["Summit Rejuvenation Center", 24], ["Dr. Randolph's Ageless & Wellness Center", 21], ["Aqua Vitae - Jacksonville, FL - Hormone Therapy & Weight Loss Clinic", 17], ["Precision Medicine and Wellness by Elizabeth Bagan, APRN", 16], ["Modern Menopause Rx", 13], ["Cenegenics Jacksonville", 11], ["OBI BioAesthetic Institute", 1]]
 };
-const TITLES = { medspa: "Google Maps Rankings: “medical spa”", botox: "Google Maps Rankings: “botox”", hrt: "Google Maps Rankings: “hormone replacement therapy”" };
+const TITLES = { medspa: "Rankings for “medical spa”", botox: "Rankings for “botox”", hrt: "Rankings for “hormone replacement therapy”" };
 const rankColor = r => !r ? "var(--r4)" : r <= 3 ? "var(--r1)" : r <= 10 ? "var(--r2)" : "var(--r3)";
 const counts = s => { const r = s.slice(1); return { t3: r.filter(v => v && v <= 3).length, t10: r.filter(v => v && v <= 10).length, out: r.filter(v => !v).length }; };
 
@@ -446,10 +450,10 @@ function drawGrid(svg, scan) {
 }
 function mapsSection(key) {
   const fc = FALCON.kw[key], frames = fc.scans, n = frames.length;
-  const sec = document.createElement("section");
-  sec.className = "section"; sec.id = `maps-${key}`;
+  const sec = document.createElement("div");   // one block per keyword, inside the single "Google Maps" section
+  sec.className = "kw"; sec.id = `maps-${key}`;
   sec.innerHTML = `
-    <div class="section-head"><h2>${TITLES[key]}</h2><span class="tag">Local Falcon · as of ${nice(frames[n - 1][0])}</span></div>
+    <h3 class="kw-title">${TITLES[key]}</h3>
     <div class="tl">
       <div class="tl-map"><svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="Street map of the area around OBI's office with OBI's Google Maps position for ${fc.keyword} at each of 72 points"></svg></div>
       <div class="tl-side">
@@ -464,10 +468,11 @@ function mapsSection(key) {
       </div>
     </div>
     <div class="rivals">
-      <h3>Who holds the top 3 spots most often</h3>
+      <h4>Who holds the top 3 spots most often</h4>
       <table><thead><tr><th>Business</th><th class="n">Points in the top 3, of 72</th></tr></thead><tbody>${RIVALS[key].map(([nm, c]) => `<tr${nm.startsWith("OBI") ? ' style="font-weight:600;color:var(--prior)"' : ""}><td>${nm.replace(/&/g, "&amp;")}</td><td class="n">${c}</td></tr>`).join("")}</tbody></table>
     </div>`;
   $("#maps").appendChild(sec);
+  $("#maps-tag").textContent = `Local Falcon · as of ${nice(frames[n - 1][0])}`;
   const scan = frames[n - 1], c = counts(scan);
   drawGrid(sec.querySelector("svg"), scan);
   sec.querySelector(".tl-date").textContent = nice(scan[0]);
@@ -608,7 +613,7 @@ function hBars(container, cos, aria) {
     let cur = -1;
     targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= line) cur = i; });
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    if (atBottom) cur = picked > cur ? picked : Math.max(cur, 0); else if (picked >= 0 && picked !== cur && Math.abs(targets[picked].getBoundingClientRect().top - line) > innerHeight) picked = -1;
+    if (atBottom) cur = picked > cur ? picked : Math.max(cur, 0); else if (picked >= 0 && picked !== cur && want !== picked && Math.abs(targets[picked].getBoundingClientRect().top - line) > innerHeight) picked = -1;
     btns.forEach((b, i) => { const on = i === cur; if (on !== b.classList.contains("on")) { b.classList.toggle("on", on); if (on) showBtn(b); } });
   }
   function showBtn(b) { const row = b.parentElement, l = b.offsetLeft - row.offsetLeft, r = l + b.offsetWidth; if (l < row.scrollLeft) row.scrollLeft = l - 8; else if (r > row.scrollLeft + row.clientWidth) row.scrollLeft = r - row.clientWidth + 8; }
