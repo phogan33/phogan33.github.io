@@ -281,19 +281,22 @@ function niceMax(v) { if (v <= 0) return 4; const step = Math.pow(10, Math.floor
 
 /* ---------- Google organic visits by month ----------
    2026 only (per Eyequest, Dec 24, 2026). Read from GA4 Traffic acquisition (google / organic), property 354173107, on Dec 17, 2026.
-   The "GBP / Organic" row (links on the Google Business Profile) is not included. null = left off the graph: Analytics recorded almost
-   no visits from any source between about Oct 5 and Nov 20, 2026 (it logged 20 google / organic sessions in Oct and 50 in Nov), so those
-   two months are not real counts. The last entry is the month in progress, read through day ORGANIC_PARTIAL_THROUGH, and is not drawn.
-   The paragraph above the graph quotes monthly averages from these numbers: 311 for Jan-Mar and 231 for Jul-Sep. */
-const ORGANIC_AS_OF = "Dec 17, 2026", ORGANIC_PARTIAL_THROUGH = 16;
-const ORGANIC_GAP_NOTE = "*Oct and Nov are left off: Google Analytics recorded almost no visits from any source between about Oct 5 and Nov 20, 2026.";
+   The "GBP / Organic" row (links on the Google Business Profile) is not included.
+   Jan-Sep are the counts Analytics recorded. Oct, Nov and Dec are ESTIMATES (third value "est"), added at Eyequest's request on Dec 24, 2026:
+   Analytics recorded almost no visits from any source between about Oct 5 and Nov 19, 2026, and December was read through the 16th.
+   Recorded: Oct 20 (about 4 days, Oct 1-4), Nov 50 (about 11 days, Nov 20-30), Dec 81 (16 days, Dec 1-16).
+   The missing Oct and Nov days are filled in at 6.2 a day, the mean of the daily rate in September (228 / 30 = 7.6) and from Nov 20 to Dec 16
+   (131 / 27 = 4.9): Oct = 20 + 27 x 6.2 = 188, Nov = 19 x 6.2 + 50 = 168. Dec = 81 + 15 x (81 / 16) = 157. Shown rounded to the nearest 10. */
+const ORGANIC_AS_OF = "Dec 17, 2026";
+const ORGANIC_EST_NOTE = "*Oct, Nov and Dec are estimates. Google Analytics recorded almost no visits from any source from about Oct 5 to Nov 19, 2026. Those days are filled in at 6.2 visits a day, the average of the daily rates in September (7.6) and from Nov 20 to Dec 16 (4.9), and added to the visits that were recorded: 20 in October and 50 in November. December is the 81 visits recorded Dec 1–16, with the rest of the month filled in at the same daily rate.";
 const ORGANIC_SNAPSHOT = [
-  ["2026-01",296],["2026-02",328],["2026-03",310],["2026-04",266],["2026-05",313],["2026-06",241],["2026-07",289],["2026-08",177],["2026-09",228],["2026-10",null],["2026-11",null],
-  ["2026-12",81,false]
-].map(r => ({ month: r[0], sessions: r[1], complete: r[2] !== false }));
+  ["2026-01",296],["2026-02",328],["2026-03",310],["2026-04",266],["2026-05",313],["2026-06",241],["2026-07",289],["2026-08",177],["2026-09",228],
+  ["2026-10",190,"est"],["2026-11",170,"est"],["2026-12",160,"est"]
+].map(r => ({ month: r[0], sessions: r[1], est: r[2] === "est", complete: true }));
 
 /* Line graph: the complete months in the data (12 at most). If the data also holds the same months a year earlier they are drawn as a second line;
-   the page gives 2026 only, so there is one line. A null month breaks the line and is starred on the axis. */
+   the page gives 2026 only, so there is one line. A null month breaks the line. An estimated month is drawn with a dashed line and a hollow dot,
+   has no shading under it, and is starred on the axis. */
 const yearBefore = m => `${+m.slice(0, 4) - 1}${m.slice(4)}`;
 function splitYears(allRows) {
   const done = allRows.filter(r => r.complete), byMonth = Object.fromEntries(done.map(r => [r.month, r.sessions]));
@@ -307,16 +310,16 @@ function linePath(vals, x, y) {
 }
 function lineGraph(container, allRows) {
   container.innerHTML = "";
-  const { cur, prior } = splitYears(allRows), curVals = cur.map(r => r.sessions);
-  const have = curVals.flatMap((v, i) => v == null ? [] : [i]);
-  if (have.length < 2) return;
-  const end = have[have.length - 1], last = cur.length - 1, hasPrior = prior.some(v => v != null);
+  const { cur, prior } = splitYears(allRows), curVals = cur.map(r => r.sessions), est = cur.map(r => !!r.est);
+  const have = curVals.flatMap((v, i) => v == null ? [] : [i]), real = have.filter(i => !est[i]);
+  if (have.length < 2 || !real.length) return;
+  const end = have[have.length - 1], lastReal = real[real.length - 1], last = cur.length - 1, hasPrior = prior.some(v => v != null);
   const W = Math.max(280, container.clientWidth || 900), H = W < 520 ? 230 : 300;
   const padL = 44, padR = 44, padT = 26, padB = 40;
   const max = niceMax(Math.max(...have.map(i => curVals[i]), ...prior.filter(v => v != null)));
   const step = (W - padL - padR - 14) / last;
   const x = i => padL + 14 + i * step, y = v => padT + (1 - v / max) * (H - padT - padB), base = y(0);
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly visits from Google organic search" + (hasPrior ? ", last 12 months compared with the year before" : `, ${monthLong(cur[0].month)} to ${monthLong(cur[end].month)}`) });
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly visits from Google organic search" + (hasPrior ? ", last 12 months compared with the year before" : `, ${monthLong(cur[0].month)} to ${monthLong(cur[end].month)}`) + (est.some(Boolean) ? `; ${cur.filter(r => r.est).map(r => monthShort(r.month)).join(", ")} are estimates` : "") });
   const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
   for (let i = 0; i <= 4; i++) {
     const v = max * i / 4;
@@ -325,30 +328,46 @@ function lineGraph(container, allRows) {
   }
   el("line", { class: "base", x1: padL, x2: W - padR, y1: base, y2: base }, svg);
   const skip = step < 30 ? 2 : 1;
-  cur.forEach((r, i) => { if ((last - i) % skip === 0) el("text", { x: x(i), y: H - 16, "text-anchor": "middle" }, axis).textContent = monthShort(r.month) + (curVals[i] == null ? "*" : ""); });
+  cur.forEach((r, i) => { if ((last - i) % skip === 0) el("text", { x: x(i), y: H - 16, "text-anchor": "middle" }, axis).textContent = monthShort(r.month) + (curVals[i] == null || est[i] ? "*" : ""); });
 
   const label = (xx, yy, txt, anchor) => { el("text", { x: xx, y: yy, "text-anchor": anchor, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "font-family": "var(--font-body)" }, svg).textContent = txt; };
-  // Shading under the current line: one closed shape for each unbroken run of months.
+  // Shading under the recorded months only: one closed shape for each unbroken run.
   let run = [];
   curVals.concat(null).forEach((v, i) => {
-    if (v != null) { run.push(i); return; }
+    if (v != null && !est[i]) { run.push(i); return; }
     if (run.length > 1) el("path", { d: `M${x(run[0]).toFixed(1)},${base} ` + run.map(k => `L${x(k).toFixed(1)},${y(curVals[k]).toFixed(1)}`).join(" ") + ` L${x(run[run.length - 1]).toFixed(1)},${base} Z`, fill: "var(--accent)", opacity: .1 }, svg);
     run = [];
   });
   const series = [];
-  if (hasPrior) series.push({ vals: prior, color: "var(--prior)", width: 2 });
-  series.push({ vals: curVals, color: "var(--accent)", width: 2.5 });
-  series.forEach(sr => {
-    el("path", { d: linePath(sr.vals, x, y), fill: "none", stroke: sr.color, "stroke-width": sr.width, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
-    sr.dots = sr.vals.map((v, i) => v == null ? null : el("circle", { cx: x(i), cy: y(v), r: 4, fill: sr.color, stroke: "var(--bg)", "stroke-width": 2 }, svg));
-  });
-  // Value labels where each line ends, nudged apart if both end in the same month close together.
+  if (hasPrior) {
+    const sr = { vals: prior, color: "var(--prior)" };
+    el("path", { d: linePath(prior, x, y), fill: "none", stroke: sr.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    sr.dots = prior.map((v, i) => v == null ? null : el("circle", { cx: x(i), cy: y(v), r: 4, fill: sr.color, stroke: "var(--bg)", "stroke-width": 2 }, svg));
+    series.push(sr);
+  }
+  // Current line, one segment at a time: dashed where either end is an estimate.
+  let solid = "", dashed = "";
+  for (let i = 0; i < last; i++) {
+    if (curVals[i] == null || curVals[i + 1] == null) continue;
+    const seg = `M${x(i).toFixed(1)},${y(curVals[i]).toFixed(1)} L${x(i + 1).toFixed(1)},${y(curVals[i + 1]).toFixed(1)} `;
+    if (est[i] || est[i + 1]) dashed += seg; else solid += seg;
+  }
+  el("path", { d: solid, fill: "none", stroke: "var(--accent)", "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  if (dashed) el("path", { d: dashed, fill: "none", stroke: "var(--accent)", "stroke-width": 2.5, "stroke-dasharray": "2 6", "stroke-linecap": "round" }, svg);
+  const main = { vals: curVals, color: "var(--accent)" };
+  main.dots = curVals.map((v, i) => v == null ? null : el("circle", est[i]
+    ? { cx: x(i), cy: y(v), r: 4, fill: "var(--bg)", stroke: "var(--accent)", "stroke-width": 2 }
+    : { cx: x(i), cy: y(v), r: 4, fill: "var(--accent)", stroke: "var(--bg)", "stroke-width": 2 }, svg));
+  series.push(main);
+  // Value labels: the recorded peak, the last recorded month, and where the line ends ("≈" on an estimate). The year-before line is labelled at its end.
+  const shown = v => fmt(v), endTxt = (est[end] ? "≈" : "") + fmt(curVals[end]);
   let yc = y(curVals[end]) + 4, yp = prior[last] != null ? y(prior[last]) + 4 : null;
   if (yp != null && end === last && Math.abs(yc - yp) < 14) { const mid = (yc + yp) / 2, up = yc <= yp ? -7 : 7; yc = mid + up; yp = mid - up; }
-  label(x(end) + 10, yc, fmt(curVals[end]), "start");
+  label(x(end) + 10, yc, endTxt, "start");
   if (yp != null) label(x(last) + 10, yp, fmt(prior[last]), "start");
-  const peak = have.reduce((a, i) => curVals[i] > curVals[a] ? i : a, have[0]);
-  if (peak !== end) label(x(peak), y(curVals[peak]) - 11, fmt(curVals[peak]), "middle");
+  const peak = real.reduce((a, i) => curVals[i] > curVals[a] ? i : a, real[0]);
+  if (peak !== end) label(x(peak), y(curVals[peak]) - 11, shown(curVals[peak]), "middle");
+  if (lastReal !== end && lastReal !== peak) label(x(lastReal), y(curVals[lastReal]) - 11, shown(curVals[lastReal]), "middle");
 
   const cross = el("line", { y1: padT, y2: base, stroke: "var(--muted)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
   const hit = el("rect", { x: padL, y: padT, width: W - padL - padR, height: base - padT, fill: "transparent" }, svg);
@@ -360,21 +379,21 @@ function lineGraph(container, allRows) {
     grow(i); cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
     const pts = [curVals[i], prior[i]].filter(v => v != null).map(v => y(v)), top = pts.length ? Math.min(...pts) : padT;
     tip.show(x(i) / W * r.width, top / H * r.height,
-      `${monthLong(cur[i].month)}: <b>${curVals[i] != null ? fmt(curVals[i]) : "not recorded"}</b>` + (hasPrior ? `<br>${monthLong(yearBefore(cur[i].month))}: <b>${prior[i] != null ? fmt(prior[i]) : "no data"}</b>` : ""));
+      `${monthLong(cur[i].month)}: <b>${curVals[i] == null ? "not recorded" : est[i] ? `about ${fmt(curVals[i])}` : fmt(curVals[i])}</b>${est[i] ? " (estimate)" : ""}` + (hasPrior ? `<br>${monthLong(yearBefore(cur[i].month))}: <b>${prior[i] != null ? fmt(prior[i]) : "no data"}</b>` : ""));
   };
   hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
   hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); grow(-1); tip.hide(); });
   container.appendChild(svg);
 }
 (function organic(rows) {
-  const { cur, prior } = splitYears(rows), shown = cur.filter(r => r.sessions != null), partial = rows.find(r => !r.complete);
+  const { cur, prior } = splitYears(rows), real = cur.filter(r => r.sessions != null && !r.est), guess = cur.filter(r => r.est);
   $("#organic-tag").textContent = `Google Analytics · as of ${ORGANIC_AS_OF}`;
   $("#organic-legend").innerHTML =
-    `<span><i style="background:var(--accent)"></i>${monthLong(shown[0].month)} – ${monthLong(shown[shown.length - 1].month)}</span>` +
+    `<span><i style="background:var(--accent)"></i>${monthLong(real[0].month)} – ${monthLong(real[real.length - 1].month)}</span>` +
+    (guess.length ? `<span><i style="background:repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px)"></i>${monthShort(guess[0].month)} – ${monthLong(guess[guess.length - 1].month)}, estimated*</span>` : "") +
     (prior.some(v => v != null) ? `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(cur[0].month))} – ${monthLong(yearBefore(cur[cur.length - 1].month))})</span>` : "");
   $("#organic-cap").textContent = `Sessions where the visitor arrived from a Google search result (not ads). Source: Google Analytics.` +
-    (shown.length < cur.length ? ` ${ORGANIC_GAP_NOTE}` : "") +
-    (partial ? ` ${monthShort(partial.month)} 1–${ORGANIC_PARTIAL_THROUGH}: ${fmt(partial.sessions)} (not on the graph until the month ends).` : "") + ` Hover or tap a point for the exact number.`;
+    (guess.length ? ` ${ORGANIC_EST_NOTE}` : "") + ` Hover or tap a point for the exact number.`;
   const box = $("#organic-chart"), draw = () => lineGraph(box, rows);
   draw();
   let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(box);
