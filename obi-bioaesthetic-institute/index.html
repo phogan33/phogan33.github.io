@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex, nofollow, noimageindex"></head><body>
 <title>OBI BioAesthetic Institute Digital Marketing Improvement Plan</title>
-<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: monthly Google organic website visits from Google Analytics as a line graph, current Google Maps ranking grids from Local Falcon drawn on a street map of the area, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
+<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: monthly Google organic website visits from Google Analytics as a line graph, current Google Maps ranking grids from Local Falcon drawn on a street map of the area, the top ten Google Maps ranking factors with the practice's status on each, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -89,6 +89,20 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
 .rivals { margin-top: 18px; }
 .rivals td:first-child { width: 70%; }
 
+/* Ranking factors: numbered list with a status pill on each row */
+.fx { list-style: none; margin: 0; padding: 0; }
+.fx li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding-block: 14px; border-top: 1px solid var(--line); }
+.fx .n { font-family: var(--font-display); font-size: 30px; line-height: 1; font-weight: 500; color: var(--accent); font-variant-numeric: lining-nums; }
+.fx h3 { margin: 0 0 3px; font-size: 16px; }
+.fx p { color: var(--ink-2); max-width: 78ch; line-height: 1.5; }
+.st { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
+.st.good { color: var(--good-ink); background: var(--good-soft); }
+.st.mid { color: #7a5200; background: #fdf0d0; }
+.st.gap { color: var(--crit-ink); background: #fbe7e5; }
+.st.fixed { color: var(--ink-2); background: var(--surface); }
+.caption a { color: var(--accent); font-weight: 600; text-underline-offset: 2px; }
+@media (max-width: 560px) { .fx li { grid-template-columns: 30px minmax(0, 1fr); } .fx .n { font-size: 24px; } .fx .st { grid-column: 2; justify-self: start; margin-top: 4px; } }
+
 /* Reviews */
 .rv-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .rv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 2px; }
@@ -121,9 +135,10 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
       <button type="button" data-to="summary">Summary</button>
       <button type="button" data-to="maps-medspa">Maps: Medical Spa</button>
       <button type="button" data-to="maps-botox">Maps: Botox</button>
-      <button type="button" data-to="maps-hrt">Maps: Hormone Therapy</button>
+      <button type="button" data-to="maps-hrt">Maps: HRT</button>
+      <button type="button" data-to="factors">Ranking Factors</button>
       <button type="button" data-to="reviews">Reviews</button>
-      <button type="button" data-to="plan">Improvement Plan</button>
+      <button type="button" data-to="plan">Plan</button>
       <button type="button" data-to="need">What We Need From You</button>
     </div>
   </nav>
@@ -155,6 +170,28 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
   </section>
 
   <div id="maps"></div>
+
+  <section class="section" id="factors">
+    <div class="section-head">
+      <h2>Top 10 Google Maps Ranking Factors: OBI's Status</h2>
+      <span class="tag">Whitespark 2026 survey · OBI checked Dec 24, 2026</span>
+    </div>
+    <p class="lead">Of the ten factors that count most toward Google Maps rankings, OBI is strong on four, has a gap on three and is mixed on two. The remaining one, distance from the person searching, cannot be changed.</p>
+    <ol class="fx">
+      <li><div class="n">1</div><div><h3>Primary category on the Google Business Profile</h3><p>OBI's primary category is “Medical spa,” the same words as its main search. For “hormone replacement therapy,” five of the seven practices with the most top-3 spots are listed as “Medical clinic.”</p></div><span class="st good">Strong</span></li>
+      <li><div class="n">2</div><div><h3>Distance from the person searching</h3><p>In the Dec 21 scan OBI is 1st at its own address for “medical spa” and “botox” and 2nd for “hormone replacement therapy.” Its top-3 positions all lie within 3.6 miles of the office, and it has no top-10 position more than about 5 miles away.</p></div><span class="st fixed">Can't change</span></li>
+      <li><div class="n">3</div><div><h3>Search words in the business name</h3><p>“OBI BioAesthetic Institute” contains none of the words people search for, such as medical spa, Botox or hormone. Five of the seven businesses with the most top-3 spots for “medical spa” have “Med Spa” or “Medical Spa” in their names. Google allows only a business's real name, so this is not something to add to the profile.</p></div><span class="st gap">Gap</span></li>
+      <li><div class="n">4</div><div><h3>Address in the city being searched</h3><p>The address is in Jacksonville Beach, which counts in OBI's favor for searches there. For searches made in Jacksonville it is an out-of-town business: at the 22 scan points farthest west, all in Jacksonville and 6.4 miles or more from the office, OBI is not in the top 20 for any of the three searches.</p></div><span class="st mid">Mixed</span></li>
+      <li><div class="n">5</div><div><h3>Open at the time of the search</h3><p>OBI's listed hours add up to 38 a week (Mon and Tue 9–5, Wed 9–3, Thu 10–7, Fri 9–4, closed weekends), the fewest of the five practices in the review benchmark. Youthful Medical Spa is open 54, including Saturdays 9–6. No holiday hours are set: on Dec 24 the listing warned that Christmas Eve might affect its hours.</p></div><span class="st gap">Gap</span></li>
+      <li><div class="n">6</div><div><h3>High Google star rating</h3><p>4.9 stars from 205 reviews. The four competitors in the review benchmark are between 4.8 and 5.0, so the rating does not hold OBI back.</p></div><span class="st good">Strong</span></li>
+      <li><div class="n">7</div><div><h3>Street address shown on the profile</h3><p>The profile shows OBI's full address, 1300 Marsh Landing Pkwy #104, rather than hiding it as a service-area business.</p></div><span class="st good">Strong</span></li>
+      <li><div class="n">8</div><div><h3>Additional categories</h3><p>OBI lists one additional category, “Wellness center.” Youthful Medical Spa lists seven and Pure Harmony six. Among the seven practices leading “hormone replacement therapy,” the most common additions are Women's health clinic, Men's health physician and Weight loss service, with four practices each. Which ones fit OBI is part of plan step 2.</p></div><span class="st gap">Gap</span></li>
+      <li><div class="n">9</div><div><h3>Number of Google reviews</h3><p>205 in total: more than Elase Atlantic Beach (166) and Aesthetix Plus (158), fewer than Pure Harmony (254) and Youthful Medical Spa (701). The gap is in new reviews, 17 in 2026 against 42 to 144 for those four, which is plan step 1.</p></div><span class="st mid">Mixed</span></li>
+      <li><div class="n">10</div><div><h3>Map pin in the right place</h3><p>On Google Maps the pin sits on OBI's building on Marsh Landing Pkwy.</p></div><span class="st good">Strong</span></li>
+    </ol>
+    <p class="caption" style="margin-top:14px">Factor order: Whitespark's <a href="https://whitespark.ca/local-search-ranking-factors/" target="_blank" rel="noopener">2026 Local Search Ranking Factors</a>, a survey in which 47 local search specialists scored 187 factors for their effect on Google's local pack and Maps results. It reflects their experience and testing, not a list from Google. OBI's status: Google Maps listing and opening hours read Dec 24, 2026; categories and rankings from the Local Falcon scan of Dec 21, 2026; review counts as in the Reviews section (Dec 20, 2026).</p>
+  </section>
+
   <div id="rv"></div>
 
   <section class="section" id="plan">
