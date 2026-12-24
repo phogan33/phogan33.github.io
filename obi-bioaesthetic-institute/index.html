@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex, nofollow, noimageindex"></head><body>
 <title>OBI BioAesthetic Institute Digital Marketing Improvement Plan</title>
-<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: current Google Maps ranking grids from Local Falcon drawn on a street map of the area, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
+<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: monthly Google organic website visits from Google Analytics as a line graph, current Google Maps ranking grids from Local Falcon drawn on a street map of the area, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -41,9 +41,9 @@ p { margin: 0; }
 @media (max-width: 480px) { .step { grid-template-columns: 52px minmax(0, 1fr); } .step .n { font-size: 40px; } .lead { font-size: 19px; } }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 .jump { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: -1px; }
-.jump-row { display: flex; gap: 8px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
+.jump-row { display: flex; gap: 6px; padding-block: 10px; overflow-x: auto; scrollbar-width: none; }
 .jump-row::-webkit-scrollbar { display: none; }
-.jump button { flex: none; font: 600 14px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; cursor: pointer; white-space: nowrap; }
+.jump button { flex: none; font: 600 14px var(--font-body); color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; cursor: pointer; white-space: nowrap; }
 .jump button:hover { color: var(--ink); border-color: var(--muted); }
 .jump button.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .jump button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -117,6 +117,7 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
 
   <nav class="jump" aria-label="Plan sections">
     <div class="jump-row">
+      <button type="button" data-to="organic">Organic</button>
       <button type="button" data-to="summary">Summary</button>
       <button type="button" data-to="maps-medspa">Maps: Medical Spa</button>
       <button type="button" data-to="maps-botox">Maps: Botox</button>
@@ -126,6 +127,17 @@ td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space
       <button type="button" data-to="need">What We Need From You</button>
     </div>
   </nav>
+
+  <section class="section" id="organic">
+    <div class="section-head">
+      <h2>Monthly Google Organic Website Visits</h2>
+      <span class="tag" id="organic-tag"></span>
+    </div>
+    <p class="lead">Organic visits to OBI's website, the ones that come from Google's unpaid search results, are declining: 2,448 in the first nine months of 2026, down 44% from 4,404 in the same months of 2025. Two changes on Google's results page are driving the decline. AI Overviews now answer many searches right on the results page, and more ads surround the regular listings, so fewer searches end in a click to any website.</p>
+    <div class="legend" id="organic-legend"></div>
+    <div class="chart" id="organic-chart"></div>
+    <p class="caption" id="organic-cap"></p>
+  </section>
 
   <section class="section" id="summary">
     <div class="section-head">
@@ -229,6 +241,107 @@ const monthShort = m => MONTHS[+m.slice(5, 7) - 1];
 const monthLong = m => `${monthShort(m)} ${m.slice(0, 4)}`;
 const nice = d => `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}`;
 function niceMax(v) { if (v <= 0) return 4; const step = Math.pow(10, Math.floor(Math.log10(v / 4))); const mult = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(k => k * step * 4 >= v); return mult * step * 4; }
+
+/* ---------- Google organic visits by month ----------
+   Read from GA4 Traffic acquisition (google / organic), property 354173107, on Dec 17, 2026. The "GBP / Organic" row (links on the
+   Google Business Profile) is not included. null = left off the graph: Analytics recorded almost no visits from any source between
+   about Oct 5 and Nov 20, 2026 (it logged 20 google / organic sessions in Oct and 50 in Nov), so those two months are not real counts.
+   The last entry is the month in progress, read through day ORGANIC_PARTIAL_THROUGH, and is not drawn.
+   The paragraph above the graph quotes Jan-Sep totals from these numbers: 2,448 in 2026 and 4,404 in 2025. */
+const ORGANIC_AS_OF = "Dec 17, 2026", ORGANIC_PARTIAL_THROUGH = 16;
+const ORGANIC_GAP_NOTE = "*Oct and Nov 2026 are left off: Google Analytics recorded almost no visits from any source between about Oct 5 and Nov 20, 2026.";
+const ORGANIC_SNAPSHOT = [
+  ["2024-12",663],["2025-01",842],["2025-02",549],["2025-03",501],["2025-04",486],["2025-05",454],["2025-06",407],["2025-07",436],["2025-08",365],["2025-09",364],["2025-10",369],["2025-11",315],
+  ["2025-12",241],["2026-01",296],["2026-02",328],["2026-03",310],["2026-04",266],["2026-05",313],["2026-06",241],["2026-07",289],["2026-08",177],["2026-09",228],["2026-10",null],["2026-11",null],
+  ["2026-12",81,false]
+].map(r => ({ month: r[0], sessions: r[1], complete: r[2] !== false }));
+
+/* Line graph: the last 12 complete months against the same months a year earlier. A null month breaks the line and is starred on the axis. */
+const yearBefore = m => `${+m.slice(0, 4) - 1}${m.slice(4)}`;
+function splitYears(allRows) {
+  const done = allRows.filter(r => r.complete), byMonth = Object.fromEntries(done.map(r => [r.month, r.sessions]));
+  const cur = done.slice(-12);
+  return { cur, prior: cur.map(r => byMonth[yearBefore(r.month)] ?? null) };
+}
+function linePath(vals, x, y) {
+  let d = "", pen = false;
+  vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)} `; pen = true; });
+  return d;
+}
+function lineGraph(container, allRows) {
+  container.innerHTML = "";
+  const { cur, prior } = splitYears(allRows), curVals = cur.map(r => r.sessions);
+  const have = curVals.flatMap((v, i) => v == null ? [] : [i]);
+  if (have.length < 2) return;
+  const end = have[have.length - 1], last = cur.length - 1, hasPrior = prior.some(v => v != null);
+  const W = Math.max(280, container.clientWidth || 900), H = W < 520 ? 230 : 300;
+  const padL = 44, padR = 44, padT = 26, padB = 40;
+  const max = niceMax(Math.max(...have.map(i => curVals[i]), ...prior.filter(v => v != null)));
+  const step = (W - padL - padR - 14) / last;
+  const x = i => padL + 14 + i * step, y = v => padT + (1 - v / max) * (H - padT - padB), base = y(0);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Monthly visits from Google organic search, last 12 months compared with the year before" });
+  const grid = el("g", { class: "grid" }, svg), axis = el("g", { class: "axis" }, svg);
+  for (let i = 0; i <= 4; i++) {
+    const v = max * i / 4;
+    el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v) }, grid);
+    el("text", { x: padL - 8, y: y(v) + 4, "text-anchor": "end" }, axis).textContent = fmt(v);
+  }
+  el("line", { class: "base", x1: padL, x2: W - padR, y1: base, y2: base }, svg);
+  const skip = step < 30 ? 2 : 1;
+  cur.forEach((r, i) => { if ((last - i) % skip === 0) el("text", { x: x(i), y: H - 16, "text-anchor": "middle" }, axis).textContent = monthShort(r.month) + (curVals[i] == null ? "*" : ""); });
+
+  const label = (xx, yy, txt, anchor) => { el("text", { x: xx, y: yy, "text-anchor": anchor, "font-size": 12, "font-weight": 600, fill: "var(--ink)", "font-family": "var(--font-body)" }, svg).textContent = txt; };
+  // Shading under the current line: one closed shape for each unbroken run of months.
+  let run = [];
+  curVals.concat(null).forEach((v, i) => {
+    if (v != null) { run.push(i); return; }
+    if (run.length > 1) el("path", { d: `M${x(run[0]).toFixed(1)},${base} ` + run.map(k => `L${x(k).toFixed(1)},${y(curVals[k]).toFixed(1)}`).join(" ") + ` L${x(run[run.length - 1]).toFixed(1)},${base} Z`, fill: "var(--accent)", opacity: .1 }, svg);
+    run = [];
+  });
+  const series = [];
+  if (hasPrior) series.push({ vals: prior, color: "var(--prior)", width: 2 });
+  series.push({ vals: curVals, color: "var(--accent)", width: 2.5 });
+  series.forEach(sr => {
+    el("path", { d: linePath(sr.vals, x, y), fill: "none", stroke: sr.color, "stroke-width": sr.width, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    sr.dots = sr.vals.map((v, i) => v == null ? null : el("circle", { cx: x(i), cy: y(v), r: 4, fill: sr.color, stroke: "var(--bg)", "stroke-width": 2 }, svg));
+  });
+  // Value labels where each line ends, nudged apart if both end in the same month close together.
+  let yc = y(curVals[end]) + 4, yp = prior[last] != null ? y(prior[last]) + 4 : null;
+  if (yp != null && end === last && Math.abs(yc - yp) < 14) { const mid = (yc + yp) / 2, up = yc <= yp ? -7 : 7; yc = mid + up; yp = mid - up; }
+  label(x(end) + 10, yc, fmt(curVals[end]), "start");
+  if (yp != null) label(x(last) + 10, yp, fmt(prior[last]), "start");
+  const peak = have.reduce((a, i) => curVals[i] > curVals[a] ? i : a, have[0]);
+  if (peak !== end) label(x(peak), y(curVals[peak]) - 11, fmt(curVals[peak]), "middle");
+
+  const cross = el("line", { y1: padT, y2: base, stroke: "var(--muted)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hit = el("rect", { x: padL, y: padT, width: W - padL - padR, height: base - padT, fill: "transparent" }, svg);
+  const tip = tooltip(container);
+  const grow = k => series.forEach(sr => sr.dots.forEach((c, j) => c && c.setAttribute("r", j === k ? 6 : 4)));
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(last, Math.round((px - x(0)) / step)));
+    grow(i); cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("opacity", 1);
+    const pts = [curVals[i], prior[i]].filter(v => v != null).map(v => y(v)), top = pts.length ? Math.min(...pts) : padT;
+    tip.show(x(i) / W * r.width, top / H * r.height,
+      `${monthLong(cur[i].month)}: <b>${curVals[i] != null ? fmt(curVals[i]) : "not recorded"}</b>` + (hasPrior ? `<br>${monthLong(yearBefore(cur[i].month))}: <b>${prior[i] != null ? fmt(prior[i]) : "no data"}</b>` : ""));
+  };
+  hit.addEventListener("pointermove", move); hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); grow(-1); tip.hide(); });
+  container.appendChild(svg);
+}
+(function organic(rows) {
+  const { cur } = splitYears(rows), shown = cur.filter(r => r.sessions != null), partial = rows.find(r => !r.complete);
+  $("#organic-tag").textContent = `Google Analytics · as of ${ORGANIC_AS_OF}`;
+  $("#organic-legend").innerHTML =
+    `<span><i style="background:var(--accent)"></i>${monthLong(shown[0].month)} – ${monthLong(shown[shown.length - 1].month)}</span>` +
+    `<span><i style="background:var(--prior)"></i>Year before (${monthLong(yearBefore(cur[0].month))} – ${monthLong(yearBefore(cur[cur.length - 1].month))})</span>`;
+  $("#organic-cap").textContent = `Sessions where the visitor arrived from a Google search result (not ads). Source: Google Analytics.` +
+    (shown.length < cur.length ? ` ${ORGANIC_GAP_NOTE}` : "") +
+    (partial ? ` ${monthShort(partial.month)} 1–${ORGANIC_PARTIAL_THROUGH}: ${fmt(partial.sessions)} (not on the graph until the month ends).` : "") + ` Hover or tap a point for the exact number.`;
+  const box = $("#organic-chart"), draw = () => lineGraph(box, rows);
+  draw();
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 120); }).observe(box);
+})(ORGANIC_SNAPSHOT);
 
 /* ---------- Local Falcon: Google Maps ranking grids ----------
    Campaign "Obi Institute": 11 x 11 grid, 8 mile radius around the office, every four weeks; restarted Dec 21, 2026.
