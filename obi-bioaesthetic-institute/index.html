@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex, nofollow, noimageindex"></head><body>
 <title>OBI BioAesthetic Institute Digital Marketing Improvement Plan</title>
-<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: current Google Maps ranking grids from Local Falcon, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
+<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: current Google Maps ranking grids from Local Falcon drawn on a street map of the area, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -9,7 +9,7 @@
   --bg: #ffffff; --ink: #15202b; --ink-2: #4b5660; --muted: #86909a; --line: #e2e7eb;
   --accent: #067a69; --prior: #eb6834; --on-accent: #ffffff; --surface: #f3f6f7; --accent-soft: #dcefea;
   --good-ink: #006300; --good-soft: #e6f6e6; --crit-ink: #a62b2b; --grid: #e9edf0;
-  --r1: #1e9e4a; --r2: #e0a100; --r3: #ef7d22; --r4: #d63b30; --sea: #e3eef6;
+  --r1: #1e9e4a; --r2: #e0a100; --r3: #ef7d22; --r4: #d63b30;
   --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
 }
@@ -233,7 +233,8 @@ function niceMax(v) { if (v <= 0) return 4; const step = Math.pow(10, Math.floor
 /* ---------- Local Falcon: Google Maps ranking grids ----------
    Campaign "Obi Institute": 11 x 11 grid, 8 mile radius around the office, every four weeks; restarted Dec 21, 2026.
    Current map only: the Dec 21, 2026 scan, read through the Local Falcon connector. cells: [column west->east, row south->north] for each scanned point
-   (points over the ocean are not scanned). scans: [[date, rank at each point...]]; 0 = not in the top 20. */
+   (points over the ocean are not scanned). scans: [[date, rank at each point...]]; 0 = not in the top 20.
+   The ranks were checked point by point against Local Falcon's own map pictures of the three scans on Dec 24, 2026. */
 const FALCON = {"cells":[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],[0,9],[0,10],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9],[1,10],[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[2,7],[2,8],[2,9],[2,10],[3,0],[3,1],[3,2],[3,3],[3,4],[3,5],[3,6],[3,7],[3,8],[3,9],[3,10],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6],[4,7],[4,8],[4,9],[4,10],[5,0],[5,1],[5,2],[5,3],[5,4],[5,5],[5,6],[5,7],[5,8],[5,9],[5,10],[6,0],[6,1],[6,2],[6,3],[6,4],[7,0]],"kw":{"medspa":{"keyword":"medical spa","scans":[["2026-12-21",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,18,20,0,0,0,0,0,0,0,0,11,13,9,15,14,0,0,0,0,0,17,4,4,4,9,16,0,0,0,0,0,15,6,3,1,9,20,0,0,0,0,0,17,10,5,0]]},"hrt":{"keyword":"hormone replacement therapy","scans":[["2026-12-21",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,16,19,0,0,0,0,0,0,0,0,13,8,5,18,18,0,0,0,0,0,0,9,5,2,0,0,0,0,0,0,0,17,10,10,0]]},"botox":{"keyword":"botox","scans":[["2026-12-21",0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,12,0,13,15,0,0,0,0,0,12,4,2,10,6,9,0,0,0,0,15,5,3,2,2,5,10,0,0,0,0,15,11,4,2,1,7,9,0,0,0,0,17,14,10,3,18]]}}};
 const RIVALS = {
   medspa: [["Aluna Medical", 16], ["Elase Medical Spa - Atlantic Beach", 16], ["VIO Med Spa | Tamaya", 14], ["Youthful Medical Spa", 12], ["Your Honest Glow Spa", 10], ["Elase Medical Spa - Town Center", 9], ["Northeast Florida Executive Health and Med Spa", 9], ["OBI BioAesthetic Institute", 2]],
@@ -244,18 +245,34 @@ const TITLES = { medspa: "Google Maps Rankings: “medical spa”", botox: "Goog
 const rankColor = r => !r ? "var(--r4)" : r <= 3 ? "var(--r1)" : r <= 10 ? "var(--r2)" : "var(--r3)";
 const counts = s => { const r = s.slice(1); return { t3: r.filter(v => v && v <= 3).length, t10: r.filter(v => v && v <= 10).length, out: r.filter(v => !v).length }; };
 
+/* Base map: maps/base-map.jpg is Local Falcon's own map picture of the Dec 21, 2026 "medical spa" scan (Google's map), cropped to the grid,
+   with Local Falcon's pins covered by white discs. Every scan in this campaign uses the same 72 points, so the one picture sits under all
+   three keywords and the rank circles are drawn over the discs from the scan data. w, h: picture size in px; x0, y0: centre of the west
+   column and of the south row; step: distance between points. The picture needs rebuilding only if the campaign's grid or centre changes. */
+const MAP = { src: "maps/base-map.jpg", w: 650, h: 874, x0: 47, y0: 827, step: 78 };
+
 function drawGrid(svg, scan) {
-  svg.innerHTML = "";
-  const N = 11, S = 520, pad = 26, step = (S - pad * 2) / (N - 1), cx = c => pad + c * step, cy = r => S - pad - r * step;
-  const scanned = new Set(FALCON.cells.map(c => c.join(",")));
-  // Ocean: cells east of the coast that were not scanned.
-  for (let c = 0; c < 9; c++) for (let r = 0; r < N; r++) if (!scanned.has(c + "," + r)) el("rect", { x: cx(c) - step / 2, y: cy(r) - step / 2, width: step + 0.5, height: step + 0.5, fill: "var(--sea)" }, svg);
-  el("text", { x: cx(8) + step / 2 - 6, y: cy(9), "writing-mode": "vertical-rl", "text-anchor": "start", "font-size": 13, fill: "#7b98ad", "font-style": "italic", "font-family": "var(--font-body)" }, svg).textContent = "Atlantic Ocean";
-  el("circle", { cx: cx(5), cy: cy(5), r: 21, fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "3 3" }, svg);
+  const cx = c => MAP.x0 + c * MAP.step, cy = r => MAP.y0 - r * MAP.step, ox = cx(5), oy = cy(5);
+  const text = (parent, t, attrs) => { el("text", { "font-family": "var(--font-body)", ...attrs }, parent).textContent = t; };
+  let pins = svg.querySelector(".pins");
+  if (!pins) {
+    // Drawn once: the map and what stays the same from scan to scan.
+    el("image", { href: MAP.src, width: MAP.w, height: MAP.h, preserveAspectRatio: "none" }, svg);
+    text(svg, "Atlantic Ocean", { x: 622, y: 190, transform: "rotate(90 622 190)", "text-anchor": "middle", "font-size": 15, "font-style": "italic", "letter-spacing": "0.06em", fill: "#5b89a6" });
+    text(svg, "Map: Google", { x: 8, y: MAP.h - 8, "font-size": 12, fill: "var(--ink-2)", stroke: "#fff", "stroke-width": 3, "stroke-linejoin": "round", "paint-order": "stroke" });
+    pins = el("g", { class: "pins" }, svg);
+    // OBI's office is the centre point of the grid: a dark outline round its circle and a tag over the water to the east.
+    el("circle", { cx: ox, cy: oy, r: 24.25, fill: "none", stroke: "var(--ink)", "stroke-width": 3.5 }, svg);
+    el("line", { x1: ox + 26, y1: oy, x2: ox + 41, y2: oy, stroke: "var(--ink)", "stroke-width": 3 }, svg);
+    el("rect", { x: ox + 40, y: oy - 17, width: 108, height: 34, rx: 6, fill: "var(--ink)" }, svg);
+    text(svg, "OBI office", { x: ox + 94, y: oy + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: "#fff" });
+  }
+  // The rank circles cover the white discs in the picture (same centres, about 1 px larger all round).
+  pins.innerHTML = "";
   FALCON.cells.forEach(([c, r], i) => {
-    const v = scan[i + 1], g = el("g", {}, svg);
-    el("circle", { cx: cx(c), cy: cy(r), r: 15, fill: rankColor(v), stroke: "#fff", "stroke-width": 2 }, g);
-    el("text", { x: cx(c), y: cy(r) + 4.5, "text-anchor": "middle", "font-size": v ? 13 : 10.5, "font-weight": 700, fill: "#fff", "font-family": "var(--font-body)" }, g).textContent = v || "20+";
+    const v = scan[i + 1];
+    el("circle", { cx: cx(c), cy: cy(r), r: 21, fill: rankColor(v), stroke: "#fff", "stroke-width": 2.5 }, pins);
+    text(pins, v || "20+", { x: cx(c), y: cy(r) + (v ? 7 : 5.5), "text-anchor": "middle", "font-size": v ? 20 : 15.5, "font-weight": 700, fill: "#fff" });
   });
 }
 function mapsSection(key) {
@@ -265,7 +282,7 @@ function mapsSection(key) {
   sec.innerHTML = `
     <div class="section-head"><h2>${TITLES[key]}</h2><span class="tag">Local Falcon · as of ${nice(frames[n - 1][0])}</span></div>
     <div class="tl">
-      <div class="tl-map"><svg viewBox="0 0 424 520" role="img" aria-label="Google Maps ranking grid for ${fc.keyword}"></svg></div>
+      <div class="tl-map"><svg viewBox="0 0 ${MAP.w} ${MAP.h}" role="img" aria-label="Street map of the area around OBI's office with OBI's Google Maps position for ${fc.keyword} at each of 72 points"></svg></div>
       <div class="tl-side">
         <div><div class="tl-date"></div><div class="tl-count">Current map</div></div>
         <div class="tl-stats">
@@ -274,7 +291,7 @@ function mapsSection(key) {
           <div><b class="sout"></b><span>points not in the top 20</span></div>
         </div>
         <div class="key"><span><i style="background:var(--r1)"></i>1–3</span><span><i style="background:var(--r2)"></i>4–10</span><span><i style="background:var(--r3)"></i>11–20</span><span><i style="background:var(--r4)"></i>Not in top 20</span></div>
-        <p class="caption" style="margin-top:0">Each circle is OBI's position on Google Maps for the search “${fc.keyword}” made from that spot. The grid has 72 points across 8 miles around the office, which is marked by the dashed ring; points over the ocean are not scanned. Scanned ${nice(frames[n - 1][0])}; Local Falcon rescans every four weeks. Source: Local Falcon.</p>
+        <p class="caption" style="margin-top:0">Each circle is OBI's position on Google Maps for the search “${fc.keyword}” made from that spot. The grid has 72 points across 8 miles around the office, which is labeled on the map; points over the ocean are not scanned. Scanned ${nice(frames[n - 1][0])}; Local Falcon rescans every four weeks. Source: Local Falcon; base map by Google.</p>
       </div>
     </div>
     <div class="rivals">
