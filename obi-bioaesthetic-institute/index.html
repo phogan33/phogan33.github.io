@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="robots" content="noindex, nofollow, noimageindex"></head><body>
 <title>OBI BioAesthetic Institute Digital Marketing Improvement Plan</title>
-<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: monthly Google organic website visits from Google Analytics as a line graph, current Google Maps ranking grids from Local Falcon drawn on a street map of the area, the top 15 Google Maps ranking factors with the practice's status on each, Google review benchmark against competitors, and a numbered plan of improvements. Clean white agency-style report with a pinned section bar.">
+<meta name="claude:search" content="Digital marketing improvement plan for a medical spa: monthly Google organic website visits from Google Analytics as a line graph, current Google Maps ranking grids from Local Falcon drawn on a street map of the area, the top 15 Google Maps ranking factors with the practice's status on each, Google review benchmark against competitors, a numbered plan of improvements, and offsite action items for the outside listings and directories that AI answers draw on. Clean white agency-style report with a pinned section bar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
@@ -109,6 +109,36 @@ h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
 .caption a, .lead a { color: var(--accent); font-weight: 600; text-underline-offset: 2px; }
 @media (max-width: 560px) { .fx li { grid-template-columns: 30px minmax(0, 1fr); } .fx .n { font-size: 24px; } .fx .st { grid-column: 2; justify-self: start; margin-top: 4px; } }
 
+/* Offsite: why outside sites matter, where OBI stands on each, then the ten fixes */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.why { background: var(--surface); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.why h3 { font-size: 16px; margin-bottom: 6px; }
+.why p { color: var(--ink-2); line-height: 1.55; }
+.why .today { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink); }
+.sub { font-size: 18px; margin: 34px 0 12px; }
+.note { color: var(--ink-2); max-width: 78ch; line-height: 1.55; margin-bottom: 6px; }
+.sites td { vertical-align: top; line-height: 1.5; color: var(--ink-2); padding: 12px 20px 12px 0; }
+.sites td:first-child { width: 17%; font-size: 15px; font-weight: 600; color: var(--ink); }
+.sites td:nth-child(2) { width: 35%; }
+.sites td:last-child { width: 1%; padding-right: 0; text-align: right; white-space: nowrap; }
+.sites th:last-child { text-align: right; padding-right: 0; }
+.sites .st { margin-top: 0; }
+.fx p + p { margin-top: 8px; }
+.fx .do { color: var(--ink); }
+.fx a { color: var(--accent); font-weight: 600; text-underline-offset: 2px; }
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; }
+  .sites thead { display: none; }
+  .sites, .sites tbody { display: block; }
+  .sites tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding-block: 13px; border-bottom: 1px solid var(--line); }
+  .sites tbody tr:first-child { border-top: 1px solid var(--line); }
+  .sites td, .sites td:first-child, .sites td:nth-child(2), .sites td:last-child { display: block; width: auto; padding: 0; border: 0; text-align: left; white-space: normal; }
+  .sites td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .sites td:nth-child(4) { grid-column: 2; grid-row: 1; }
+  .sites td:nth-child(2), .sites td:nth-child(3) { grid-column: 1 / -1; }
+  .sites td:nth-child(3)::before { content: "OBI today: "; font-weight: 600; color: var(--ink); }
+}
+
 /* Reviews */
 .rv-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .rv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 2px; }
@@ -143,6 +173,7 @@ h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
       <button type="button" data-to="factors">Maps Ranking Factors</button>
       <button type="button" data-to="reviews">Reviews</button>
       <button type="button" data-to="plan">Improvement Plan</button>
+      <button type="button" data-to="offsite">Offsite</button>
       <button type="button" data-to="need">What We Need From You</button>
     </div>
   </nav>
@@ -268,6 +299,61 @@ h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
         <span class="who">Eyequest writes; Gerrie Obi supplies the expertise</span>
       </div></li>
     </ol>
+  </section>
+
+  <section class="section" id="offsite">
+    <div class="section-head">
+      <h2>Offsite Action Items</h2>
+      <span class="tag">Outside listings · checked Dec 24, 2026</span>
+    </div>
+    <p class="lead">AI tools such as ChatGPT and Google's AI answers build what they say about OBI from what is published across the web: OBI's own website, its Google profile, and the directories, review sites and professional listings that mention it. Two things about those other websites shape how OBI comes across: whether they agree with each other, and how much they say.</p>
+    <div class="two">
+      <div class="why">
+        <h3>Consistent information</h3>
+        <p>When every site gives the same name, address, phone number, services and credentials, an AI tool has one clear set of facts to repeat. When the sites differ, it can repeat the wrong one. A 2026 study of ChatGPT's answers about medical practices found that the most common error was an old address left on a provider's profile from a former workplace. Another, covering about 350,000 business locations, found the business details ChatGPT gave were about 68% accurate, against 100% for Google's Gemini, which reads them from Google Maps. It counts for Google too: specialists rank matching details across Google, Apple Maps and Bing 28th of the 187 factors for Google Maps rankings.</p>
+        <p class="today"><b>OBI today:</b> 4.9 stars on Google, but 3.7 on Apple Maps and 3.5 on Bing. Five phone numbers other than the office line appear across the sites we checked. Gerrie's federal provider record was last updated in 2018.</p>
+      </div>
+      <div class="why">
+        <h3>Extensive information</h3>
+        <p>AI can only repeat what it can find. In a 2026 study of nearly 2 million sources cited in AI answers about local businesses, business websites were 42% of them. The rest came from elsewhere, led by Google Business Profiles and Yelp, and Yelp was cited in 80% of ChatGPT's answers. In healthcare, more than half of AI citations come from directory listings, led by WebMD and Vitals. And of the 20 factors local search specialists rank highest for appearing in AI answers, 12 are about other websites: “best of” lists, industry sites and reviews spread across several sites.</p>
+        <p class="today"><b>OBI today:</b> Gerrie's Healthgrades profile lists no education or certifications, and her WebMD and Vitals profiles have no reviews. We found no RealSelf profile. None of the profiles we read mentions that she has served as president of her national professional society.</p>
+      </div>
+    </div>
+    <p class="caption" style="margin-top:12px">Studies: Halcy's analysis of ChatGPT citations for medical practices, written up by its founder in <a href="https://www.medicaleconomics.com/view/before-you-pay-for-ai-visibility-for-your-practice-audit-these-five-sources" target="_blank" rel="noopener">Medical Economics</a> (Aug 2026); SOCi's 2026 Local Visibility Index of large chains, as reported by <a href="https://searchengineland.com/ai-local-visibility-report-2026-468085" target="_blank" rel="noopener">Search Engine Land</a> (Jan 2026); BrightLocal's 2026 studies of <a href="https://www.brightlocal.com/resources/ai-directory-sources/" target="_blank" rel="noopener">the sources AI cites</a> and of <a href="https://www.brightlocal.com/research/local-ai-visibility-study/" target="_blank" rel="noopener">local AI visibility</a> (ChatGPT and Google's AI Overviews and AI Mode); Yext's <a href="https://www.yext.com/blog/ai-citations-86-percent-of-sources-are-brand-managed" target="_blank" rel="noopener">AI citation study</a> (Oct 2025, 6.8 million citations); and Whitespark's <a href="https://whitespark.ca/local-search-ranking-factors/" target="_blank" rel="noopener">2026 Local Search Ranking Factors</a> survey. These are industry studies and a survey of specialists, several from companies that sell listing or marketing services. None is a statement from Google or OpenAI.</p>
+
+    <h3 class="sub">The sites that matter, and where OBI stands</h3>
+    <table class="sites">
+      <thead><tr><th>Site</th><th>Why it matters</th><th>OBI today</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Yelp</td><td>The outside site AI cites most. ChatGPT can now show Yelp's reviews and ratings under a 2026 licensing deal, and Apple Maps, Bing and MapQuest display Yelp's rating for OBI.</td><td>3.7 stars from 3 reviews. Claimed, but the photos are dated 2017 to 2019 and the newest review, a negative one from 2024, has no reply.</td><td><span class="st gap">Gap</span></td></tr>
+        <tr><td>Apple Maps</td><td>The built-in map on every iPhone. Apple uses the same listing in other places on its devices, such as Safari and Spotlight.</td><td>Name, category, phone and website are right. The rating (3.7), the photos and the review shown on the card all come from Yelp.</td><td><span class="st mid">Mixed</span></td></tr>
+        <tr><td>Bing</td><td>Bing's results are behind Microsoft's Copilot and are one of the search sources ChatGPT uses.</td><td>Verified listing with the right address and phone. Shows 3.5 out of 5 from the Yelp reviews, and lists salon services OBI does not offer.</td><td><span class="st gap">Gap</span></td></tr>
+        <tr><td>Facebook</td><td>The most-cited outside site after Yelp in the local-business study.</td><td>917 followers and a 100% recommendation rate from 63 reviews. Name, address and phone are correct.</td><td><span class="st good">Strong</span></td></tr>
+        <tr><td>Healthgrades</td><td>A health directory, the kind of source AI leans on for medical providers. It holds OBI's most reviews after Google and Facebook, and Sharecare copies its details.</td><td>Not claimed. 4.6 stars from 11 ratings, but no education or certifications, and a phone number that differs from the office line.</td><td><span class="st mid">Mixed</span></td></tr>
+        <tr><td>WebMD and Vitals</td><td>The two directories found to lead AI citations in healthcare. They share one set of data.</td><td>Not claimed, and no reviews on either. WebMD's page for OBI's address is titled with another clinician's name and says it is not accepting new patients.</td><td><span class="st gap">Gap</span></td></tr>
+        <tr><td>NPI registry</td><td>The federal registry of health care providers. WebMD names it as a source for its profiles.</td><td>Last updated June 2018. Lists Jacksonville Plastic Surgery as Gerrie's primary practice and gives that office's phone number for OBI's address.</td><td><span class="st gap">Gap</span></td></tr>
+        <tr><td>RealSelf</td><td>The review and question-and-answer site devoted to cosmetic treatments. Specialists rank presence on industry sites third for appearing in AI answers.</td><td>A web search found no profile for OBI or for Gerrie. RealSelf blocked our direct check, so this needs confirming. Nearby practices are listed.</td><td><span class="st mid">Not found</span></td></tr>
+        <tr><td>“Best of” lists</td><td>The factor specialists rank first for appearing in AI answers.</td><td>First of the three Jacksonville med spas on Three Best Rated. Local reader polls were not checked.</td><td><span class="st good">Good start</span></td></tr>
+        <tr><td>Professional associations</td><td>Association and board profiles were 22% of the sources ChatGPT cited in the study of medical practices.</td><td>Gerrie has served as president of ISPAN, her national society, but no profile we read says so. Her nurse practitioner network profile is years out of date.</td><td><span class="st mid">Mixed</span></td></tr>
+        <tr><td>Birdeye, MapQuest, Trustpilot</td><td>Smaller sources: each was under half a percent of the sources in the local-business study.</td><td>Birdeye is claimed and shows 4.9 from 320 reviews. MapQuest is unclaimed and repeats Yelp. Trustpilot is claimed and has no reviews.</td><td><span class="st mid">Mixed</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub">Top ten fixes, in priority order</h3>
+    <p class="note">Every fix works from one reference copy of OBI's facts: the name, address, phone number, hours, services and Gerrie's credentials exactly as they appear on obiinstitute.com. If OBI adopts a new business name (ranking factor 3 above), settle that first, so each listing is changed only once.</p>
+    <ol class="fx">
+      <li><div class="n">1</div><div><h3>Repair the Yelp listing</h3><p><a href="https://www.yelp.com/biz/obi-bioaesthetic-institute-jacksonville-beach" target="_blank" rel="noopener">OBI's Yelp page</a> shows 3.7 stars from three reviews, and that is the rating Apple Maps, Bing and MapQuest display. The newest review, from April 2024, is negative and has no reply. The first category is “Weight Loss Centers,” the photos are dated 2017 to 2019 and include a 2019 promotion, and the services listed are general ones such as “anti-aging.”</p><p class="do"><b>Fix:</b> Reply to the 2024 review, briefly and without patient details. Put “Medical Spas” first, list OBI's treatments by name, replace the photos and check the details (the page says OBI accepts cryptocurrency). Yelp does not allow businesses to ask for reviews, so a complete, current listing is what OBI controls there.</p></div><span class="st fixed">Eyequest + OBI</span></li>
+      <li><div class="n">2</div><div><h3>Claim the Apple Maps listing</h3><p>Apple Maps has OBI's name, category, phone and website right. But the rating is Yelp's 3.7, the photos are Yelp's, and the review shown on OBI's card is the negative one. We could not tell from outside whether anyone at OBI has claimed the listing.</p><p class="do"><b>Fix:</b> Claim it in Apple Business, Apple's free tool for managing a listing (it replaced Apple Business Connect in April 2026), then add OBI's own photos, logo, hours and services. Claiming will not change the Yelp rating shown, which is one more reason for fix 1.</p></div><span class="st fixed">Eyequest + OBI</span></li>
+      <li><div class="n">3</div><div><h3>Correct the Bing listing</h3><p>Bing shows OBI at 3.5 out of 5, again from the three Yelp reviews. Its “Services offered” include Brazilian Blowout, Keratin Treatment, Women's Haircut and Bridal Services, salon services that OBI's website does not offer. The listing carries Bing's verified badge, so someone has probably claimed it already.</p><p class="do"><b>Fix:</b> Find out which Microsoft account holds the listing in Bing Places for Business, remove those services and enter OBI's real ones.</p></div><span class="st fixed">Eyequest + OBI</span></li>
+      <li><div class="n">4</div><div><h3>Update Gerrie's NPI record</h3><p>The <a href="https://npiregistry.cms.hhs.gov/provider-view/1376065417" target="_blank" rel="noopener">federal provider registry</a> last updated Gerrie's record in June 2018. It lists Jacksonville Plastic Surgery on University Boulevard as her primary practice, gives that office's phone number, (904) 346-0060, for OBI's address, and shows her credential as “ARNP.” WebMD names this registry as a source for its profiles, and other directories draw on it too.</p><p class="do"><b>Fix:</b> Gerrie updates it online with her own login, at no cost: OBI's phone number on OBI's address, OBI as the primary location if that is now the case, and the credential as APRN.</p></div><span class="st fixed">Gerrie</span></li>
+      <li><div class="n">5</div><div><h3>Claim and complete the Healthgrades profile</h3><p><a href="https://www.healthgrades.com/providers/geraldine-obi-xynfwg2" target="_blank" rel="noopener">Gerrie's Healthgrades profile</a> is not claimed. It shows (904) 273-5400 where OBI's website gives (904) 273-5454, lists no education or certifications, and names her “Geraldine Obi, ARNP.” The rating is good, 4.6 stars from 11 ratings, but the newest review is from July 2025 and a one-star review from 2022 has no reply. Sharecare repeats the same details.</p><p class="do"><b>Fix:</b> Claim the profile, which is free. Confirm the phone number, add her master's degree, nurse practitioner board certification and CPSN, and reply to the reviews without patient details.</p></div><span class="st fixed">Eyequest + Gerrie</span></li>
+      <li><div class="n">6</div><div><h3>Claim and correct WebMD and Vitals</h3><p>The two sites share one set of data, and neither profile is claimed or has a review. <a href="https://doctor.webmd.com/practice/jill-lezaic-do-e025d535-2ea0-4872-bb16-39526c5e3d9b" target="_blank" rel="noopener">WebMD's page for OBI's address</a> is titled with another clinician's name, never mentions OBI BioAesthetic Institute and says the practice is not accepting new patients. Gerrie's own profile, on <a href="https://doctor.webmd.com/doctor/geraldine-obi-069e2416-d1e8-406b-844c-66601640ed12-overview" target="_blank" rel="noopener">WebMD</a> and <a href="https://www.vitals.com/doctors/geraldine-obi-y3s480" target="_blank" rel="noopener">Vitals</a>, lists “Plastic Surgery” as a specialty and a children's hospital as her affiliation, and shows (904) 667-0850.</p><p class="do"><b>Fix:</b> Claim the profiles, put OBI's name on the practice page and mark it as accepting new patients. Go over the specialty, hospital affiliation and phone number with Gerrie and correct what is wrong.</p></div><span class="st fixed">Eyequest + Gerrie</span></li>
+      <li><div class="n">7</div><div><h3>Create a RealSelf profile</h3><p>RealSelf is the review and question-and-answer site devoted to cosmetic treatments, and nearby practices such as Beaches Facial Plastic &amp; Nasal Surgery Center, Contoura Facial Plastic Surgery and Aesthetix Plus Medical Spa are listed on it. A web search found no profile for OBI or for Gerrie. RealSelf blocked our direct check of its site, so this needs confirming first.</p><p class="do"><b>Fix:</b> RealSelf accepts nurse practitioners and claiming a profile is free. Create one for Gerrie at OBI, with her credentials, photos and treatments.</p></div><span class="st fixed">Eyequest + Gerrie</span></li>
+      <li><div class="n">8</div><div><h3>Correct the Three Best Rated listing and enter the local polls</h3><p>OBI is the first of the three Jacksonville med spas on <a href="https://threebestrated.com/med-spa-in-jacksonville-fl" target="_blank" rel="noopener">Three Best Rated</a>, the kind of “best of” list specialists rank first for AI answers. The listing shows (904) 395-2561 ahead of the office line; that is the number just replaced on OBI's hormone therapy page. It also names staff.</p><p class="do"><b>Fix:</b> Ask Three Best Rated to show the office line only, and check the staff it names against the current team. Then put OBI forward for the reader polls that have a med spa category, Folio Weekly's Best of Jax and the Florida Times-Union's Bold City Best. We have not checked whether OBI has entered either before.</p></div><span class="st fixed">Eyequest</span></li>
+      <li><div class="n">9</div><div><h3>Put Gerrie's credentials where AI looks for them</h3><p>Gerrie has served as president of the International Society of Plastic and Aesthetic Nurses (ISPAN), and PubMed indexes her president's columns in the society's journal. None of the profiles above says so. Her <a href="https://www.enpnetwork.com/nurse-practitioners/473121-gerrie-obi" target="_blank" rel="noopener">ENP Network profile</a>, on a national site for nurse practitioners, still describes her as an RN at Jacksonville Plastic Surgery and does not mention OBI.</p><p class="do"><b>Fix:</b> Update the ENP Network profile and add the ISPAN role to the profiles in fixes 5 to 7. Ask ISPAN, and the board behind her CPSN certification, whether their public listings can name OBI and link to its website.</p></div><span class="st fixed">Eyequest + Gerrie</span></li>
+      <li><div class="n">10</div><div><h3>Send review requests to fewer places</h3><p>OBI's <a href="https://obiinstitute.com/leave-a-review/" target="_blank" rel="noopener">“Leave a Review” page</a> offers eight destinations. Its Yelp link opens a Google search instead of OBI's Yelp page, and Trustpilot, claimed in May 2026, has no reviews and shows a score of 0.0.</p><p class="do"><b>Fix:</b> Keep Google first, then Healthgrades and Facebook, where OBI already has 4.6 stars from 11 ratings and a 100% recommendation rate from 63 reviews. Add RealSelf once that profile exists. Remove the rest, including the Yelp link, since Yelp's rules do not allow asking for reviews.</p></div><span class="st fixed">Eyequest</span></li>
+    </ol>
+    <p class="caption" style="margin-top:14px">OBI's listings were read on Dec 24, 2026, except Birdeye and Trustpilot (saved copies from Dec 16 and Oct 21, 2026) and Facebook (figures from its search listing; the page itself was not opened). Phone numbers other than the office line: (904) 273-5400 on Healthgrades and Sharecare, (904) 667-0850 on WebMD and Vitals, (904) 346-0060 on the NPI registry, (904) 395-2561 on Three Best Rated and (904) 740-5325 on EvexiPEL's provider page. Some may be tracking lines that forward to the office; we did not call them. ChatGPT and Yelp: reported by <a href="https://axios.com/2026/07/23/yelp-reviews-chatgpt-geo-partnership" target="_blank" rel="noopener">Axios</a>, July 23, 2026. Not checked: Instagram, Reddit, Nextdoor, the Better Business Bureau, Florida's license lookup, the treatment makers' provider finders, and what the AI tools themselves currently say about OBI.</p>
   </section>
 
   <section class="section" id="need">
