@@ -168,7 +168,6 @@ h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
   <nav class="jump" aria-label="Plan sections">
     <div class="jump-row">
       <button type="button" data-to="organic">Current State</button>
-      <button type="button" data-to="summary">Summary</button>
       <button type="button" data-to="maps">Google Maps</button>
       <button type="button" data-to="reviews">Reviews</button>
       <button type="button" data-to="plan">Improvement Plan</button>
@@ -189,14 +188,7 @@ h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
     <div class="legend" id="organic-legend"></div>
     <div class="chart" id="organic-chart"></div>
     <p class="caption" id="organic-cap"></p>
-  </section>
-
-  <section class="section" id="summary">
-    <div class="section-head">
-      <h2>Where Things Stand</h2>
-      <span class="tag">Local Falcon and Google Maps · as of Dec 21, 2026</span>
-    </div>
-    <p class="lead">OBI has the reputation to win: a 4.9-star rating from 205 Google reviews. But on Google Maps it shows up near the top only right around the office, and competitors are adding new reviews two and a half to eight times as fast. This plan focuses on closing those two gaps and on making the website say what only OBI can say.</p>
+    <p class="lead" style="margin-top:28px">OBI has the reputation to win: a 4.9-star rating from 205 Google reviews. But on Google Maps it shows up near the top only right around the office, and competitors are adding new reviews two and a half to eight times as fast. This plan focuses on closing those two gaps and on making the website say what only OBI can say.</p>
     <div class="kpis">
       <div class="kpi"><div class="v num">2 <small>of 72</small></div><div class="l">map points where OBI is top 3 for “medical spa”</div></div>
       <div class="kpi"><div class="v num">49 <small>of 72</small></div><div class="l">map points where OBI is not in the top 20 for “medical spa”</div></div>
@@ -492,7 +484,7 @@ function lineGraph(container, allRows) {
 }
 (function organic(rows) {
   const { cur, prior } = splitYears(rows), real = cur.filter(r => r.sessions != null && !r.est), guess = cur.filter(r => r.est);
-  $("#organic-tag").textContent = `Google Analytics and Semrush · as of ${ORGANIC_AS_OF}`;
+  $("#organic-tag").textContent = `Google Analytics, Semrush, Local Falcon and Google Maps · as of Dec 21, 2026`;
   $("#organic-legend").innerHTML =
     `<span><i style="background:var(--accent)"></i>${monthLong(real[0].month)} – ${monthLong(real[real.length - 1].month)}</span>` +
     (guess.length ? `<span><i style="background:repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px)"></i>${monthShort(guess[0].month)} – ${monthLong(guess[guess.length - 1].month)}, estimated*</span>` : "") +
